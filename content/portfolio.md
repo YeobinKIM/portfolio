@@ -26,7 +26,7 @@
 |---|---|---|---|
 | LEVEGEOM-2 (Levés géomatiques) | Camp de terrain puis exposé (PPT) - BA2 | Levés de terrain avec instruments (pente, délimitations terrain, etc.) | Images, document PPT |
 | GEOINFII-1 (Géoinformatique II) | Carte QGIS - BA1 | Traitements des données, mettre en lien les couches géospatiales | Image |
-|  DROITENVI-3 | Rapport rédigé sur loi juridique au choix - BA2 | Argumentation juridique, mettre en lien les lois et les cours pour l'argumentation | Document |
+|  DROITENVI-3 (Droit de l'Environnement) | Rapport rédigé sur loi juridique au choix - BA2 | Argumentation juridique, mettre en lien les lois et les cours pour l'argumentation | Document |
 |  Evaluation et gestion de la réduction des émissions de carbone (hors cursus) | Certificat - 2025 | Stratégies de réduction émission carbone, processus et réglementations de quantité de carbone émise | Document |
 ---
 
