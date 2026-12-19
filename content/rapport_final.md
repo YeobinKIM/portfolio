@@ -1,7 +1,9 @@
 # Rapport final
 
 ### Analyse exploratoire
-<img width="1110" height="817" alt="image" src="https://github.com/user-attachments/assets/308586b4-de15-448f-b038-8a355813cbc2" />
+<img src="https://github.com/user-attachments/assets/308586b4-de15-448f-b038-8a355813cbc2"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
 
 Les cartes mettent en évidence une forte corrélation positive entre la densité de population (Densite_pop) et les caractéristiques du bâti (NUMBAT et Bat_area_sum). Les valeurs les plus élevées se concentrent logiquement dans les principaux zones urbaines et de peuplement du canton : la vallée de Delémont à l'est, la région de Porrentruy / Ajoie au nord-ouest et le plateau des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et d'altitude présentent des valeurs nulles ou très faibles.
 
