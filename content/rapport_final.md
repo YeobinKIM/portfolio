@@ -9,14 +9,20 @@ Les cartes mettent en évidence une forte corrélation positive entre la densit�
 
 En revanche, la répartition des points de collecte (Presence_collecte) apparaît de manière plus hétérogène : bien que les zones équipées affichent en moyenne des densités et surfaces bâties nettement supérieures aux zones non équipées, certaines communes moins peuplées disposent davantage d'un accès aux points de collecte, tandis que des secteurs fortement peuplés en comptent proportionnellement peu (en raison notamment de la mutualisation des infrastructures urbaines ou de choix de gestion propres à chaque commune).
 
+<br>
 
-<img width="1311" height="411" alt="image" src="https://github.com/user-attachments/assets/a95c3e43-f42d-4309-a427-47cf358c3707" />
+<img src="https://github.com/user-attachments/assets/a95c3e43-f42d-4309-a427-47cf358c3707"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
 
 Les cartes et les boxplots montrent une forte asymétrie des variables explicatives. En effet, la majorité des cellules de la grille du canton du Jura correspondent à des espaces forestiers ou agricoles non bâtis. Mais les cellules ayant au moins un point de collecte présentent des médianes plus élevées pour la densité de population et le bâti, concentrées dans les fonds de vallées et agglomérations. Les corrélations de Spearman confirment une colinéarité positive importante entre NUMBAT, Bat_area_sum et Densite_pop, ainsi qu'une association positive modérée avec la présence de points de collecte.
 
+<br>
 
 ### Modélisation
-<img width="887" height="411" alt="image" src="https://github.com/user-attachments/assets/5666e854-bb94-4045-b48e-03f5a961322f" />
+<img src="https://github.com/user-attachments/assets/5666e854-bb94-4045-b48e-03f5a961322f"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
 
 Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6 % pour la Régression logistique ou 93.2 % pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9 %. Or les exactitudes montrent tout de même une bonne détection des absences (682 et 676 vrais négatifs).
 
@@ -28,30 +34,45 @@ Pour le F1-score (40.0 % pour LR / 42.7 % pour RF), la forêt aléatoire obtient
 
 Bien que l'exactitude globale atteint 93.6 % pour la régression logistique et 93.2 % pour la forêt aléatoire, cette valeur est fortement influencée par le déséquilibre des classes. La classe Présence montre que la régression logistique offre une meilleure précision avec moins de fausses alertes, tandis que la forêt aléatoire obtient une meilleure sensibilité et un meilleur F1-score en détectant davantage de points réels. Ces performances modérées s'expliquent par le fait que la densité de population et le nombre de bâtiments ne suffisent pas à eux seuls à prédire l'implantation exacte d'un point de collecte, qui dépend aussi de facteurs communaux, routiers et de mutualisation entre cellules voisines.
 
+<br>
 
 ### Analyse des résidus
-<img width="854" height="625" alt="image" src="https://github.com/user-attachments/assets/f9be282d-1ab0-4196-8fb9-a9b66d6c3582" />
+<img src="https://github.com/user-attachments/assets/f9be282d-1ab0-4196-8fb9-a9b66d6c3582"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
 
 Le fond gris montre que la grande majorité du canton a un résidu proche de zéro (absences bien prédites ou présences bien détectées en bleu/gris). Les résidus positifs sont représentés en rouge, ce sont les points de collecte sous-estimés ou manqués (FN). On en voit plusieurs, isolés en milieu rural ou le long des axes secondaires souvent correspondant à des points situés dans des zones touristiques/campings ou des axes routiers où la densité de population locale reste faible. Les résidus négatifs sont en bleu, donc les fausses alertes (FP), concentrées juste à côté des cellules rouges au sein des agglomérations (Delémont, Porrentruy). Cela illustre l'effet de la grille (500 m × 500 m), le modèle prédit une forte probabilité sur plusieurs cellules voisines d'un même quartier, alors que la commune n'a posé qu'un seul point de collecte dans l'une d'entre elles.
 
+<br>
 
 ### Prédictions
-<img width="833" height="640" alt="image" src="https://github.com/user-attachments/assets/a080b35d-611f-4627-bfc5-4222a581aba1" />
+<img src="https://github.com/user-attachments/assets/a080b35d-611f-4627-bfc5-4222a581aba1"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
+
 La carte montre une structure géographique nette. Les fortes probabilités en bleu foncé sont présentes le long des principaux axes d'urbanisation et les fonds de vallées du canton (Delémont, Porrentruy/Ajoie et Franches-Montagnes). Puis les zones rurales et forestières ressortent en jaune très pâle, ce qui confirme que le modèle identifie sans ambiguïté l'absence de points de collecte hors des zones bâties.
 
+<br>
 
 ### Incertitudes
-<img width="833" height="625" alt="image" src="https://github.com/user-attachments/assets/856f01d1-ff76-47d8-b662-3fd2eccebb73" />
+<img src="https://github.com/user-attachments/assets/856f01d1-ff76-47d8-b662-3fd2eccebb73"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
+
 Les zones rurales vides ont une incertitude quasi nulle mais celle-ci se concentre dans les zones périurbaines, soit les villages de taille moyenne et les bordures des centres urbains. Dans ces endroits de densité intermédiaire, certains arbres de la forêt prédisent une présence et d'autres non, ce qui traduit l'incertitude réelle de l'implantation d'un point de collecte.
 
 
-<img width="397" height="64" alt="image" src="https://github.com/user-attachments/assets/b2a8c02e-8106-4905-970b-beaf387f0551" />
+<img src="https://github.com/user-attachments/assets/b2a8c02e-8106-4905-970b-beaf387f0551"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
+
 L'incertitude globale sur la performance des modèles a été évaluée par rééchantillonnage bootstrap afin d'estimer un intervalle de confiance à 95 % pour le F1-score [0,247 ; 0,522], la régression logistique [0,282 ; 0,545] et la forêt aléatoire. La largeur de ces intervalles s'explique par le faible nombre de présences réelles dans l'échantillon de test (53 cellules sur 746).
 
 Par ailleurs, les intervalles se recouvrent fortement, indiquant que le léger avantage de la forêt aléatoire sur le F1-score n'est pas statistiquement significatif.
 
 La carte des probabilités prédites reproduit fidèlement la structure urbaine du canton du Jura, concentrant les fortes probabilités dans les vallées et zones de forte population tandis que les espaces forestiers et agricoles restent proches de zéro. La carte d'incertitude montre que le modèle est très confiant dans les zones non bâties mais présente une dispersion élevée entre les arbres dans les tissus périurbains et les villages de densité intermédiaire. Enfin, la carte des résidus met en évidence deux phénomènes géographiques: des résidus positifs (rouge) dispersés en milieu rural, correspondant à des points de collecte peu denses (sites isolés ou routiers) et des résidus négatifs (bleu) souvent adjacents aux cellules équipées dans les centres urbains, traduisant un effet d'échelle de la grille de 500 m (une cellule voisine dense étant prédite comme équipée alors que le point se situe dans la cellule d'à côté).
 
+<br>
 
 ### Conclusion
 La modélisation spatiale à l'échelle d'une grille de 500 m × 500 m (3 726 cellules) montre que la répartition spatiale des points de collecte suit globalement la répartition de densité de population (Densite_pop) et l'intensité du bâti (NUMBAT, Bat_area_sum). Les secteurs présentant la probabilité la plus élevée (p > 0.6) se concentrent principalement dans les pôles urbains et fonds de vallées du canton, en particulier au Delémont à l'est, l'agglomération de Porrentruy et la plaine d'Ajoie au nord-ouest, ainsi que les principaux centres des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et zones en altitude où il y a peu de surfaces bâties, affichent une probabilité quasi nulle et une très faible incertitude.
