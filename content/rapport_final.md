@@ -5,6 +5,14 @@
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
+Présence des points de collecte (Presence_collecte) : Permet d'identifier les unités spatiales dans lesquelles au moins un point de collecte est présent et d'observer leur répartition sur le territoire.
+
+Densité de population (Densite_pop) : permet de localiser les zones les plus peuplées et d'examiner si elles correspondent aux secteurs présentant des points de collecte.
+
+Nombre de bâtiments (NUMBAT) : Permet de représenter la concentration des constructions et de vérifier visuellement si les zones davantage bâties sont également celles où les points de collecte sont présents.
+
+Surface totale des bâtiments (Bat_area_sum) : Permet de compléter l'analyse du nombre de bâtiments en tenant compte de leur surface cumulée.
+
 Les cartes mettent en évidence une forte corrélation positive entre la densité de population (Densite_pop) et les caractéristiques du bâti (NUMBAT et Bat_area_sum). Les valeurs les plus élevées se concentrent logiquement dans les principaux zones urbaines et de peuplement du canton : la vallée de Delémont à l'est, la région de Porrentruy / Ajoie au nord-ouest et le plateau des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et d'altitude présentent des valeurs nulles ou très faibles.
 
 En revanche, la répartition des points de collecte (Presence_collecte) apparaît de manière plus hétérogène : bien que les zones équipées affichent en moyenne des densités et surfaces bâties nettement supérieures aux zones non équipées, certaines communes moins peuplées disposent davantage d'un accès aux points de collecte, tandis que des secteurs fortement peuplés en comptent proportionnellement peu (en raison notamment de la mutualisation des infrastructures urbaines ou de choix de gestion propres à chaque commune).
