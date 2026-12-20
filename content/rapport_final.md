@@ -19,7 +19,7 @@ En revanche, la répartition des points de collecte (Presence_collecte) apparaî
 
 <br>
 
-<img src="https://github.com/user-attachments/assets/a95c3e43-f42d-4309-a427-47cf358c3707"
+<img src="https://github.com/user-attachments/assets/c4c0acaa-56cf-444d-8635-bd1b8fb8f361"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
