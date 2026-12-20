@@ -32,15 +32,17 @@ Les cartes et les boxplots montrent une forte asymétrie des variables explicati
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6 % pour la Régression logistique ou 93.2 % pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9 %. Or les exactitudes montrent tout de même une bonne détection des absences (682 et 676 vrais négatifs).
+Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6 % pour la Régression logistique ou 93.8 % pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9 %. Or les exactitudes montrent tout de même une bonne détection des absences (681 et 678 vrais négatifs).
 
-Pour la précision (59.3 % pour LR / 52.8 % pour RF), quand le modèle prédit une présence, il a raison environ 1 fois sur 2. Selon les données de base, il est possible de voir que les faux positifs (11 et 17 cellules) sont des endroits très peuplées et bâties qui ressemblent à des zones équipées, mais où aucun point de collecte est présent (ou le point est juste dans la cellule voisine). Ce serait donc les endroits qui nécessitraient l'implantation des nouveaux points de collecte.
+Pour la précision (58.6 % pour LR / 59.5 % pour RF), quand le modèle prédit une présence, il a raison environ dans un peu plus de la moitié des cas. Selon les données de base, il est possible de voir que les faux positifs (12 et 15 cellules) sont des endroits très peuplées et bâties qui ressemblent à des zones équipées, mais où aucun point de collecte est présent (ou le point est juste dans la cellule voisine). Ce serait donc les endroits qui constitueraient des emplacements potentiels pour l’implantation de nouveaux points de collecte, sous réserve d’une vérification de leur desserte actuelle et des besoins locaux.
 
-Pour la sensibilité (30.2 % pour LR / 35.8 % pour RF), sur les 53 présences réelles du jeu de test, les modèles n'en détectent qu'environ un tiers et en manquent 37 et 34 (faux négatifs).
+Pour la sensibilité (32.1 % pour LR / 41.5 % pour RF), sur les 53 présences réelles du jeu de test, la régression logistique en détecte environ un tiers, tandis que la forêt aléatoire en identifie un peu plus de 40 %. Les modèles manquent respectivement 36 et 31 présences réelles (faux négatifs).
 
-Pour le F1-score (40.0 % pour LR / 42.7 % pour RF), la forêt aléatoire obtient un meilleur résultat car elle retrouve un peu plus de points existants (19 contre 16), mais avec quelques fausses alertes supplémentaires (17 contre 11).
+Pour le F1-score (41.5 % pour LR / 48.9 % pour RF), la forêt aléatoire obtient un meilleur résultat car elle retrouve un peu plus de points existants (22 contre 17), mais avec quelques fausses détections supplémentaires (15 contre 12).
 
-Bien que l'exactitude globale atteint 93.6 % pour la régression logistique et 93.2 % pour la forêt aléatoire, cette valeur est fortement influencée par le déséquilibre des classes. La classe Présence montre que la régression logistique offre une meilleure précision avec moins de fausses alertes, tandis que la forêt aléatoire obtient une meilleure sensibilité et un meilleur F1-score en détectant davantage de points réels. Ces performances modérées s'expliquent par le fait que la densité de population et le nombre de bâtiments ne suffisent pas à eux seuls à prédire l'implantation exacte d'un point de collecte, qui dépend aussi de facteurs communaux, routiers et de mutualisation entre cellules voisines.
+Bien que l'exactitude globale atteint 93.6 % pour la régression logistique et 93.8 % pour la forêt aléatoire, cette valeur est fortement influencée par le déséquilibre des classes. La classe Présence montre que la forêt aléatoire offre une meilleure précision, sensibilité et F1-score que la régression logistique, en détectant davantage de points réels.
+
+Toutefois, ces performances restent modérées, ce qui peut s'expliquer par le fait que la densité de population, le nombre de bâtiments et la surface bâtie ne suffisent pas à eux seuls à prédire l'implantation exacte d'un point de collecte, qui dépend aussi de facteurs communaux, routiers et de répartition avec les cellules voisines.
 
 <br>
 
