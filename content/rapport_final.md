@@ -1,7 +1,7 @@
 # Rapport final
 
 ### Analyse exploratoire
-<img src="https://github.com/user-attachments/assets/308586b4-de15-448f-b038-8a355813cbc2"
+<img src="https://github.com/user-attachments/assets/7bf202a7-732d-4840-8dc0-7b4d2a20d10b"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
@@ -17,82 +17,99 @@ Les cartes mettent en évidence une forte corrélation positive entre la densit�
 
 En revanche, la répartition des points de collecte (Presence_collecte) apparaît de manière plus hétérogène : bien que les zones équipées affichent en moyenne des densités et surfaces bâties nettement supérieures aux zones non équipées, certaines communes moins peuplées disposent davantage d'un accès aux points de collecte, tandis que des secteurs fortement peuplés en comptent proportionnellement peu (en raison notamment de la mutualisation des infrastructures urbaines ou de choix de gestion propres à chaque commune).
 
-<br>
 
-<img src="https://github.com/user-attachments/assets/c4c0acaa-56cf-444d-8635-bd1b8fb8f361"
+
+<img src="https://github.com/user-attachments/assets/4426fdae-1cab-4fb9-9d16-4e341e2e03d2"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Les cartes et les boxplots montrent une forte asymétrie des variables explicatives. En effet, la majorité des cellules de la grille du canton du Jura correspondent à des espaces forestiers ou agricoles non bâtis. Mais les cellules ayant au moins un point de collecte présentent des médianes plus élevées pour la densité de population et le bâti, concentrées dans les fonds de vallées et agglomérations. Les corrélations de Spearman confirment une colinéarité positive importante entre NUMBAT, Bat_area_sum et Densite_pop, ainsi qu'une association positive modérée avec la présence de points de collecte.
+Les cartes et les boxplots montrent une forte asymétrie des variables explicatives. En effet, la majorité des cellules de la grille du canton du Jura correspondent à des espaces forestiers ou agricoles non bâtis. Mais les cellules ayant au moins un point de collecte présentent des médianes plus élevées pour la densité de population et le bâti, concentrées dans les fonds de vallées et agglomérations. Les corrélations de Spearman confirment une colinéarité positive importante entre `NUMBAT`, Bat_area_sum et Densite_pop, ainsi qu'une association positive modérée avec la présence de points de collecte.
 
-<br>
+
 
 ### Modélisation
-<img src="https://github.com/user-attachments/assets/5666e854-bb94-4045-b48e-03f5a961322f"
+<img src="https://github.com/user-attachments/assets/e7fcee68-d807-4bc2-818c-1ca7b231d75e"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6 % pour la Régression logistique ou 93.8 % pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9 %. Or les exactitudes montrent tout de même une bonne détection des absences (681 et 678 vrais négatifs).
+Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6% pour la Régression logistique ou 93.8% pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9 %. Or les exactitudes montrent tout de même une bonne détection des absences (681 et 678 vrais négatifs).
 
-Pour la précision (58.6 % pour LR / 59.5 % pour RF), quand le modèle prédit une présence, il a raison environ dans un peu plus de la moitié des cas. Selon les données de base, il est possible de voir que les faux positifs (12 et 15 cellules) sont des endroits très peuplées et bâties qui ressemblent à des zones équipées, mais où aucun point de collecte est présent (ou le point est juste dans la cellule voisine). Ce serait donc les endroits qui constitueraient des emplacements potentiels pour l’implantation de nouveaux points de collecte, sous réserve d’une vérification de leur desserte actuelle et des besoins locaux.
+<img src="https://github.com/user-attachments/assets/2ce598b3-7e68-4faf-9ffb-a6fbdf2f0f73"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
 
-Pour la sensibilité (32.1 % pour LR / 41.5 % pour RF), sur les 53 présences réelles du jeu de test, la régression logistique en détecte environ un tiers, tandis que la forêt aléatoire en identifie un peu plus de 40 %. Les modèles manquent respectivement 36 et 31 présences réelles (faux négatifs).
+Pour la précision (58.6% pour LR / 59.5% pour RF), quand le modèle prédit une présence, il a raison environ dans un peu plus de la moitié des cas. Selon les données de base, il est possible de voir que les faux positifs (12 et 15 cellules) sont des endroits très peuplées et bâties qui ressemblent à des zones équipées, mais où aucun point de collecte est présent (ou le point est juste dans la cellule voisine). Ce serait donc les endroits qui constitueraient des emplacements potentiels pour l’implantation de nouveaux points de collecte, sous réserve d’une vérification de leur desserte actuelle et des besoins locaux.
 
-Pour le F1-score (41.5 % pour LR / 48.9 % pour RF), la forêt aléatoire obtient un meilleur résultat car elle retrouve un peu plus de points existants (22 contre 17), mais avec quelques fausses détections supplémentaires (15 contre 12).
+Pour la sensibilité (32.1% pour LR / 41.5% pour RF), sur les 53 présences réelles du jeu de test, la régression logistique en détecte environ un tiers, tandis que la forêt aléatoire en identifie un peu plus de 40 %. Les modèles manquent respectivement 36 et 31 présences réelles (faux négatifs).
 
-Bien que l'exactitude globale atteint 93.6 % pour la régression logistique et 93.8 % pour la forêt aléatoire, cette valeur est fortement influencée par le déséquilibre des classes. La classe Présence montre que la forêt aléatoire offre une meilleure précision, sensibilité et F1-score que la régression logistique, en détectant davantage de points réels.
+Pour le F1-score (41.5% pour LR / 48.9% pour RF), la forêt aléatoire obtient un meilleur résultat car elle retrouve un peu plus de points existants (22 contre 17), mais avec quelques fausses détections supplémentaires (15 contre 12).
+
+Bien que l'exactitude globale atteint 93.6% pour la régression logistique et 93.8% pour la forêt aléatoire, cette valeur est fortement influencée par le déséquilibre des classes. La classe Présence montre que la forêt aléatoire offre une meilleure précision, sensibilité et F1-score que la régression logistique, en détectant davantage de points réels.
 
 Toutefois, ces performances restent modérées, ce qui peut s'expliquer par le fait que la densité de population, le nombre de bâtiments et la surface bâtie ne suffisent pas à eux seuls à prédire l'implantation exacte d'un point de collecte, qui dépend aussi de facteurs communaux, routiers et de répartition avec les cellules voisines.
 
-<br>
+
 
 ### Analyse des résidus
-<img src="https://github.com/user-attachments/assets/f9be282d-1ab0-4196-8fb9-a9b66d6c3582"
+<img src="https://github.com/user-attachments/assets/d8284ff3-cf31-4117-9998-688445112d0a"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Le fond gris montre que la grande majorité du canton a un résidu proche de zéro (absences bien prédites ou présences bien détectées en bleu/gris). Les résidus positifs sont représentés en rouge, ce sont les points de collecte sous-estimés ou manqués (FN). On en voit plusieurs, isolés en milieu rural ou le long des axes secondaires souvent correspondant à des points situés dans des zones touristiques/campings ou des axes routiers où la densité de population locale reste faible. Les résidus négatifs sont en bleu, donc les fausses alertes (FP), concentrées juste à côté des cellules rouges au sein des agglomérations (Delémont, Porrentruy). Cela illustre l'effet de la grille (500 m × 500 m), le modèle prédit une forte probabilité sur plusieurs cellules voisines d'un même quartier, alors que la commune n'a posé qu'un seul point de collecte dans l'une d'entre elles.
+Résidu moyen : présences +0.35, absences -0.03
 
-<br>
+Les résultats montrent que la majorité des cellules présentent des résidus proches de zéro, tandis que des écarts plus importants apparaissent dans certaines cellules du canton.
+
+Les résidus moyens sont ensuite calculés séparément pour les observations avec et sans points de collecte. Le résidu moyen des présences atteint +0.35, ce qui signifie que le modèle attribue en moyenne une probabilité de présence de 65 % aux cellules équipées, il tend à sous-estimer les présences réelles. En revanche, le résidu moyen des absences est seulement de −0.03, une probabilité de présence de 3 % en moyenne dans les cellules non équipées.
+
+Ces résultats suggèrent que le modèle représente mieux les absences que les présences, ce qui est cohérent avec le déséquilibre des classes observé précédemment.
+
+Enfin, cette analyse complète les indicateurs de performance en apportant une dimension spatiale à l'évaluation du modèle. Mais les résidus étant calculés sur l'ensemble du canton, ils ne permettent pas à eux seuls d'évaluer les performances du modèle sur de nouvelles données.
+
 
 ### Prédictions
-<img src="https://github.com/user-attachments/assets/a080b35d-611f-4627-bfc5-4222a581aba1"
+<img src="https://github.com/user-attachments/assets/4e32afc6-ea5b-47f3-8a42-cc12cd9ff1dd"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-La carte montre une structure géographique nette. Les fortes probabilités en bleu foncé sont présentes le long des principaux axes d'urbanisation et les fonds de vallées du canton (Delémont, Porrentruy/Ajoie et Franches-Montagnes). Puis les zones rurales et forestières ressortent en jaune très pâle, ce qui confirme que le modèle identifie sans ambiguïté l'absence de points de collecte hors des zones bâties.
+La carte montre une structure géographique plutôt bien marquée. La majorité des cellules présentent de faibles probabilités de présence en jaune pâle, dont les zones rurales et forestières. Ceci suggère que le modèle associe les faibles probabilités de présence aux secteurs peu bâtis. Les plus fortes probabilités, à l'inverse, sont représentées en bleu foncé et semblent se concentrer le long des principaux axes d'urbanisation et dans les fonds de vallée du canton (Delémont, Porrentruy/Ajoie et Franches-Montagnes).
 
-<br>
+
 
 ### Incertitudes
-<img src="https://github.com/user-attachments/assets/856f01d1-ff76-47d8-b662-3fd2eccebb73"
+<img src="https://github.com/user-attachments/assets/ff1d008a-fa4d-4a21-9425-954ef1ee2e60"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Les zones rurales vides ont une incertitude quasi nulle mais celle-ci se concentre dans les zones périurbaines, soit les villages de taille moyenne et les bordures des centres urbains. Dans ces endroits de densité intermédiaire, certains arbres de la forêt prédisent une présence et d'autres non, ce qui traduit l'incertitude réelle de l'implantation d'un point de collecte.
+Similairement à la probabilité prédite, les secteurs peu urbanisés présentent généralement une incertitude faible, tandis que les valeurs les plus élevées semblent se concentrer dans certaines zones périurbaines, particulièrement autour des villages et en périphérie des centres urbains. La plus grande variabilité des prédictions entre les arbres dans ces secteurs, peut s'expliquer par le fait que les caractéristiques démographiques et bâties peuvent être plus contrastées. Cette incertitude traduit donc un désaccord entre les estimations des arbres.
 
 
-<img src="https://github.com/user-attachments/assets/b2a8c02e-8106-4905-970b-beaf387f0551"
+<img src="https://github.com/user-attachments/assets/4a43da6a-8a86-4263-8f0b-feb7ba10540a"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-L'incertitude globale sur la performance des modèles a été évaluée par rééchantillonnage bootstrap afin d'estimer un intervalle de confiance à 95 % pour le F1-score [0,247 ; 0,522], la régression logistique [0,282 ; 0,545] et la forêt aléatoire. La largeur de ces intervalles s'explique par le faible nombre de présences réelles dans l'échantillon de test (53 cellules sur 746).
+L'incertitude des performances des modèles a été évaluée afin d'estimer un intervalle de confiance à 95% pour le F1-score. Celui-ci est de [0.269, 0.534] pour la régression logistique avec un F1-score de 0.415, puis de [0.361, 0.602] et 0.489 pour la forêt aléatoire.
 
-Par ailleurs, les intervalles se recouvrent fortement, indiquant que le léger avantage de la forêt aléatoire sur le F1-score n'est pas statistiquement significatif.
+La largeur de ces intervalles peut notamment s'expliquer par le faible nombre de présences réelles dans le jeu de test (53 sur 746). Les performances restent donc assez variables selon les observations rééchantillonnées.
 
-La carte des probabilités prédites reproduit fidèlement la structure urbaine du canton du Jura, concentrant les fortes probabilités dans les vallées et zones de forte population tandis que les espaces forestiers et agricoles restent proches de zéro. La carte d'incertitude montre que le modèle est très confiant dans les zones non bâties mais présente une dispersion élevée entre les arbres dans les tissus périurbains et les villages de densité intermédiaire. Enfin, la carte des résidus met en évidence deux phénomènes géographiques: des résidus positifs (rouge) dispersés en milieu rural, correspondant à des points de collecte peu denses (sites isolés ou routiers) et des résidus négatifs (bleu) souvent adjacents aux cellules équipées dans les centres urbains, traduisant un effet d'échelle de la grille de 500 m (une cellule voisine dense étant prédite comme équipée alors que le point se situe dans la cellule d'à côté).
+Par ailleurs, même si la forêt aléatoire présente un F1-score supérieur à celui de la régression logistique, ces résultats seuls ne suffisent pas pour savoir si cette différence est statistiquement significative.
 
-<br>
+Pour conclure, la carte des probabilités prédites montre que les valeurs les plus élevées sont principalement concentrés dans certains secteurs urbanisés du canton du Jura, tandis que les espaces moins urbanisés ont généralement des probabilités faibles. La carte d'incertitude montre une faible dispersion entre les arbres dans de nombreux secteurs peu bâtis, tandis que des valeurs plus élevées se voient dans les zones périurbaines et autour de certains villages.
+
+Enfin, la carte des résidus met en évidence deux types d'écarts : des résidus positifs (rouge), correspondant à des cellules où la présence réelle d'un point de collecte est sous-estimée et des résidus négatifs (bleu), pour lorsqu'elle est surestimée. Certains de ces écarts pourraient notamment être liés au fait que l'étude se fait par cellule d'une grille de 500 m, un point de collecte peut se situer dans la cellule voisine, par exemple.
+
+
 
 ### Conclusion
-La modélisation spatiale à l'échelle d'une grille de 500 m × 500 m (3 726 cellules) montre que la répartition spatiale des points de collecte suit globalement la répartition de densité de population (Densite_pop) et l'intensité du bâti (NUMBAT, Bat_area_sum). Les secteurs présentant la probabilité la plus élevée (p > 0.6) se concentrent principalement dans les pôles urbains et fonds de vallées du canton, en particulier au Delémont à l'est, l'agglomération de Porrentruy et la plaine d'Ajoie au nord-ouest, ainsi que les principaux centres des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et zones en altitude où il y a peu de surfaces bâties, affichent une probabilité quasi nulle et une très faible incertitude.
+La modélisation spatiale à l'échelle d'une grille de 500 m × 500 m (3 726 cellules) montre que la répartition spatiale des points de collecte suit globalement la répartition de densité de population (Densite_pop) et l'intensité du bâti (NUMBAT, Bat_area_sum).
 
-Pour les modèles utilisés, l'exactitude globale élevée sur le jeu de test (93.6 % pour la régression logistique et 93.2 % pour la forêt aléatoire) suggère surtout leur capacité à identifier correctement les zones sans point de collecte dans un jeu de données fortement déséquilibré (environ 93 % d'absences contre 7 % de présence). La forêt aléatoire a été retenue comme modèle final car elle montrait un meilleur compromis entre la précision et la sensibilité (F1-score de 0.427 contre 0.400 et sensibilité de 0.358).
+L'utilisation des données STATPOP a permis de calculer la densité de population à l'échelle d'une cellule de 500 m plutôt qu'à celle des communes, permettant d'avoir une représentation plus précise des données démographiques. Les secteurs présentant la probabilité la plus élevée (p > 0.6) sont principalement dans certains pôles urbains et fonds de vallée du canton, en particulier au Delémont à l'est, l'agglomération de Porrentruy et la plaine d'Ajoie au nord-ouest, ainsi que les principaux centres des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et zones en altitude où il y a peu de surfaces bâties, montrent de faibles probabilité et incertitude.
+
+Pour les modèles utilisés, l'exactitude globale élevée sur le jeu de test (93.6% pour la régression logistique et 93.8% pour la forêt aléatoire) suggère surtout leur capacité à identifier correctement les zones sans point de collecte dans un jeu de données fortement déséquilibré (environ 93% d'absences contre 7% de présence). La forêt aléatoire a été retenue comme modèle final car elle montrait un meilleur compromis entre la précision et la sensibilité (F1-score de 0.489 contre 0.415 pour la régression logistique et sensibilité de 0.415 contre 0.321). Toutefois, les résultats du bootstrap montrent que ceci doit être interprété avec prudence car les performances peuvent varier selon les observations utilisées.
 
 Pour finir, il existe tout de même des limites :
 
-Il y a un effet d'échelle et de voisinage. C'est-à-dire que l'analyse cellule par cellule ne prend pas en compte le fait qu'un point de collecte peut également désservir les cellules adjacentes. L'ajout de variables de voisinage (densité dans un rayon de 500 m à 1 km) améliorerait le modèle.
+Il y a un effet d'échelle et de voisinage. C'est-à-dire que l'analyse cellule par cellule ne prend pas en compte le fait qu'un point de collecte peut également désservir les cellules adjacentes. L'ajout de variables de voisinage (rayon de 500 m à 1 km par exemple) pourrait améliorer les performances du modèle.
 
 D'autres variables explicatives qui n'ont pas été prises en compte ici, peuvent aussi améliorer la performance du modèle puisque l'implantation réelle dépend également de critères d'accessibilité routière (distance aux routes principales, parkings), de l'affectation du sol (zones industrielles, commerciales ou touristiques) et des choix d'organisation propres à chaque commune.
 
-Comme seulement 7 % des cellules contiennent un point de collecte, les modèles attribuent souvent des probabilités inférieures au seuil par défaut de 0.5, ce qui peut expliquer la sensibilité modérée. Pour améliorer ces résultats, on pourrait abaisser le seuil de décision à l'aide du jeu de validation, ou ajouter des variables tenant compte du voisinage (par exemple la population dans un rayon de 1 km autour de chaque cellule de la grille).
+Comme seulement 7% des cellules contiennent un point de collecte, les modèles ont tendance à privilégier les prédicrtions d'absence, ce qui peut expliquer la sensibilité modérée. Pour améliorer ceci, abaisser le seuil de décision de 0.5 en utilisant le jeu de validation ou ajouter des variables tenant compte du voisinage (comme la population dans un rayon de 1 km autour de chaque cellule de la grille), serait une possibilité.
