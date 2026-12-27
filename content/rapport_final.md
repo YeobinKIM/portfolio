@@ -1,6 +1,34 @@
 # Rapport final
 
-### Analyse exploratoire
+L'objectif principal de ce projet est de répondre à la question de recherche : **Quels secteurs du canton du Jura présentent la plus forte probabilité de contenir un point de collecte en fonction des caractéristiques démographiques et urbanistiques ?**
+
+Les points de collecte jouent un rôle important dans la gestion des déchets recyclables et dans l'accessibilité des services de recyclage pour la population. Une répartition spatiale adaptée de ces infrastructures permet de limiter les distances de déplacement des usagers et de favoriser leur utilisation. Dans un territoire comme le canton du Jura, caractérisé par une répartition inégale de la population et de l'urbanisation, certains secteurs peuvent présenter des caractéristiques plus favorables à l'implantation de points de collecte que d'autres.
+
+Répondre à cette question permet de mieux comprendre les facteurs associés à la localisation actuelle des points de collecte et d'identifier d'éventuels secteurs présentant des caractéristiques similaires. Ceci peut contribuer à la planification territoriale et à l'amélioration de l'accessibilité aux infrastructures de recyclage.
+
+Un modèle de classification supervisée sera utilisé pour estimer la probabilité de présence d'un point de collecte dans un secteur du canton du Jura, après comparaison des résultats des modèles Random Forest et Régression logistique. Ces types de modèle est adapté à la problématique puisque la variable à prédire est binaire (présence ou absence d'un point de collecte) et qu'ils permettent d'identifier les relations entre les caractéristiques démographiques et urbanistiques d'un secteur, ainsi que la localisation des points de collecte déjà existants.
+
+La variable à expliquer est la présence (1) ou l'absence (0) d'un point de collecte dans une cellule de grille de 500 m x 500 m. Le modèle se basera sur les variables explicatives: densité de population, nombre de bâtiments et surface bâtie totale.
+
+Les résultats seront cartographiés sous la forme d'une carte de probabilité représentant, pour chaque cellule de la grille, la probabilité estimée de présence d'un point de collecte. Les secteurs affichant les probabilités les plus élevées correspondront aux zones présentant des caractéristiques similaires à celles des secteurs où des points de collecte sont actuellement observés.
+
+**Hypothèse :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante, ont une probabilité plus élevée d'avoir un point de collecte. Ces variables sont considérés comme des indicateurs de la concentration des activités humaines et des besoins potentiels en infrastructures de collecte.
+
+Les données de départ ont été sélectionnées selon :
+
+     - Limites administratives du Jura, Communes Jura, swisstopo, vecteur (polygones), https://www.geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/721E8560-D7C1-4AAD-B323-805988881DBB, 28.10.2026, MN95, 1:100, variable d'entrée et habillage de la carte.
+
+     - Statistique de la population et des ménages (STATPOP), Population par hectare, Office fédéral de la statistique (OFS GEOSTAT), vecteur (grille de 100 × 100 m, GeoPackage), https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025, 21.12.2026, MN95, / , variable d'entrée et explicative.
+
+     - Lieux de collecte des déchets, Points collecte, Canton du Jura, vecteur (points), https://opendata.swiss/fr/dataset/lieux-de-collecte-des-dechets-urbains, 28.10.2026, MN95, / , variable d'entrée et variable à expliquer.
+
+     - Gebäude Footprint, Bâtiments, swissTLM3D, swisstopo, vecteur (polygones), https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d, 28.10.2026, MN95, 1:5000 à 1:25000, variable d'entrée et explicative.
+
+
+## Analyse exploratoire
+
+### Données brutes
+
 <img src="https://github.com/user-attachments/assets/7bf202a7-732d-4840-8dc0-7b4d2a20d10b"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
@@ -18,6 +46,7 @@ Les cartes mettent en évidence une forte corrélation positive entre la densit�
 En revanche, la répartition des points de collecte (`Presence_collecte`) apparaît de manière plus hétérogène : bien que les zones équipées affichent en moyenne des densités et surfaces bâties nettement supérieures aux zones non équipées, certaines communes moins peuplées disposent davantage d'un accès aux points de collecte, tandis que des secteurs fortement peuplés en comptent proportionnellement peu (en raison notamment de la mutualisation des infrastructures urbaines ou de choix de gestion propres à chaque commune).
 
 
+### Distributions statistiques (boxplots)
 
 <img src="https://github.com/user-attachments/assets/4426fdae-1cab-4fb9-9d16-4e341e2e03d2"
      alt="Analyse exploratoire"
@@ -27,12 +56,18 @@ Les cartes et les boxplots montrent une forte asymétrie des variables explicati
 
 
 
-### Modélisation
+## Modélisation
+
+### Comparaison des modèles
+
 <img src="https://github.com/user-attachments/assets/e7fcee68-d807-4bc2-818c-1ca7b231d75e"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
 Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6% pour la Régression logistique ou 93.8% pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9%. Or les exactitudes montrent tout de même une bonne détection des absences (681 et 678 vrais négatifs).
+
+
+### Interprétation des valeurs des indicateurs
 
 <img src="https://github.com/user-attachments/assets/2ce598b3-7e68-4faf-9ffb-a6fbdf2f0f73"
      alt="Analyse exploratoire"
@@ -50,7 +85,10 @@ Toutefois, ces performances restent modérées, ce qui peut s'expliquer par le f
 
 
 
-### Analyse des résidus
+## Analyse des résultats
+
+### Résidus
+
 <img src="https://github.com/user-attachments/assets/d8284ff3-cf31-4117-9998-688445112d0a"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
@@ -67,6 +105,7 @@ Enfin, cette analyse complète les indicateurs de performance en apportant une d
 
 
 ### Prédictions
+
 <img src="https://github.com/user-attachments/assets/4e32afc6-ea5b-47f3-8a42-cc12cd9ff1dd"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
@@ -82,6 +121,8 @@ La carte montre une structure géographique plutôt bien marquée. La majorité 
 
 Similairement à la probabilité prédite, les secteurs peu urbanisés présentent généralement une incertitude faible, tandis que les valeurs les plus élevées semblent se concentrer dans certaines zones périurbaines, particulièrement autour des villages et en périphérie des centres urbains. La plus grande variabilité des prédictions entre les arbres dans ces secteurs, peut s'expliquer par le fait que les caractéristiques démographiques et bâties peuvent être plus contrastées. Cette incertitude traduit donc un désaccord entre les estimations des arbres.
 
+
+### Evaluation des incertitudes
 
 <img src="https://github.com/user-attachments/assets/4a43da6a-8a86-4263-8f0b-feb7ba10540a"
      alt="Analyse exploratoire"
@@ -108,8 +149,8 @@ Pour les modèles utilisés, l'exactitude globale élevée sur le jeu de test (9
 
 Pour finir, il existe tout de même des limites :
 
-     - Il y a un effet d'échelle et de voisinage. C'est-à-dire que l'analyse cellule par cellule ne prend pas en compte le fait qu'un point de collecte peut également désservir les cellules adjacentes. L'ajout de variables de voisinage (rayon de 500 m à 1 km par exemple) pourrait améliorer les performances du modèle.
+- Il y a un effet d'échelle et de voisinage. C'est-à-dire que l'analyse cellule par cellule ne prend pas en compte le fait qu'un point de collecte peut également désservir les cellules adjacentes. L'ajout de variables de voisinage (rayon de 500 m à 1 km par exemple) pourrait améliorer les performances du modèle.
 
-     - D'autres variables explicatives qui n'ont pas été prises en compte ici, peuvent aussi améliorer la performance du modèle puisque l'implantation réelle dépend également de critères d'accessibilité routière (distance aux routes principales, parkings), de l'affectation du sol (zones industrielles, commerciales ou touristiques) et des choix d'organisation propres à chaque commune.
+- D'autres variables explicatives qui n'ont pas été prises en compte ici, peuvent aussi améliorer la performance du modèle puisque l'implantation réelle dépend également de critères d'accessibilité routière (distance aux routes principales, parkings), de l'affectation du sol (zones industrielles, commerciales ou touristiques) et des choix d'organisation propres à chaque commune.
 
-     - Comme seulement 7% des cellules contiennent un point de collecte, les modèles ont tendance à privilégier les prédicrtions d'absence, ce qui peut expliquer la sensibilité modérée. Pour améliorer ceci, abaisser le seuil de décision de 0.5 en utilisant le jeu de validation ou ajouter des variables tenant compte du voisinage (comme la population dans un rayon de 1 km autour de chaque cellule de la grille), serait une possibilité.
+- Comme seulement 7% des cellules contiennent un point de collecte, les modèles ont tendance à privilégier les prédicrtions d'absence, ce qui peut expliquer la sensibilité modérée. Pour améliorer ceci, abaisser le seuil de décision de 0.5 en utilisant le jeu de validation ou ajouter des variables tenant compte du voisinage (comme la population dans un rayon de 1 km autour de chaque cellule de la grille), serait une possibilité.
