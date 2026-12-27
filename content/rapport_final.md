@@ -1,56 +1,100 @@
 # Rapport final
 
+## 1. Contexte et objectifs
+
 L'objectif principal de ce projet est de répondre à la question de recherche : **Quels secteurs du canton du Jura présentent la plus forte probabilité de contenir un point de collecte en fonction des caractéristiques démographiques et urbanistiques ?**
-
-
- **Hypothèse :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante, ont une probabilité plus élevée d'avoir un point de collecte. Ces variables sont considérés comme des indicateurs de la concentration des activités humaines et des besoins potentiels en infrastructures de collecte.
-
-
-Les données de départ ont été sélectionnées selon :
-
-- Limites administratives du Jura, Communes Jura, swisstopo, vecteur (polygones), https://www.geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/721E8560-D7C1-4AAD-B323-805988881DBB, 28.10.2026, MN95, 1:100, variable d'entrée et habillage de la carte.
-
-- Statistique de la population et des ménages (STATPOP), Population par hectare, Office fédéral de la statistique (OFS GEOSTAT), vecteur (grille de 100 × 100 m, GeoPackage), https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025, 21.12.2026, MN95, / , variable d'entrée et explicative.
-
-- Lieux de collecte des déchets, Points collecte, Canton du Jura, vecteur (points), https://opendata.swiss/fr/dataset/lieux-de-collecte-des-dechets-urbains, 28.10.2026, MN95, / , variable d'entrée et variable à expliquer.
-
-- Gebäude Footprint, Bâtiments, swissTLM3D, swisstopo, vecteur (polygones), https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d, 28.10.2026, MN95, 1:5000 à 1:25000, variable d'entrée et explicative.
-
-
-## 1. Contexte
-
-### 1.1. But de recherche
 
 Les points de collecte jouent un rôle important dans la gestion des déchets recyclables et dans l'accessibilité des services de recyclage pour la population. Une répartition spatiale adaptée de ces infrastructures permet de limiter les distances de déplacement des usagers et de favoriser leur utilisation. Dans un territoire comme le canton du Jura, caractérisé par une répartition inégale de la population et de l'urbanisation, certains secteurs peuvent présenter des caractéristiques plus favorables à l'implantation de points de collecte que d'autres.
 
 Répondre à cette question permet de mieux comprendre les facteurs associés à la localisation actuelle des points de collecte et d'identifier d'éventuels secteurs présentant des caractéristiques similaires. Ceci peut contribuer à la planification territoriale et à l'amélioration de l'accessibilité aux infrastructures de recyclage.
 
-### 1.2. Méthodologie
+ **Hypothèse :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante, ont une probabilité plus élevée d'avoir un point de collecte. Ces variables sont considérés comme des indicateurs de la concentration des activités humaines et des besoins potentiels en infrastructures de collecte.
+
+
+## 2. Méthodologie
 
 Un modèle de classification supervisée sera utilisé pour estimer la probabilité de présence d'un point de collecte dans un secteur du canton du Jura, après comparaison des résultats des modèles Random Forest et Régression logistique. Ces types de modèle est adapté à la problématique puisque la variable à prédire est binaire (présence ou absence d'un point de collecte) et qu'ils permettent d'identifier les relations entre les caractéristiques démographiques et urbanistiques d'un secteur, ainsi que la localisation des points de collecte déjà existants.
 
 La variable à expliquer est la présence (1) ou l'absence (0) d'un point de collecte dans une cellule de grille de 500 m x 500 m. Le modèle se basera sur les variables explicatives: densité de population, nombre de bâtiments et surface bâtie totale.
 
-### 1.3. Résultat final
-
 Les résultats seront cartographiés sous la forme d'une carte de probabilité représentant, pour chaque cellule de la grille, la probabilité estimée de présence d'un point de collecte. Les secteurs affichant les probabilités les plus élevées correspondront aux zones présentant des caractéristiques similaires à celles des secteurs où des points de collecte sont actuellement observés.
 
 
-## 2. Analyse exploratoire
+### Géodonnées
+
+| Données | Source et lien | Incertitude de mesure ou résolution |
+|---|---|---|
+| Limites communales du Jura (polygones) | [swisstopo – Limites administratives](https://www.geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/721E8560-D7C1-4AAD-B323-805988881DBB) |  |
+| Population STATPOP 2025 | [OFS - GEOSTAT](https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025) | Résolution de 100 × 100 m |
+| Points de collecte (points) | [Canton du Jura](https://opendata.swiss/fr/dataset/lieux-de-collecte-des-dechets-urbains) |  |
+| Bâtiments (polygones) | [swisstopo, swissTLM3D](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d) | Précision de 0.2 à 1.5 m |
+
+Les limites communales de Jura servent à délimiter la zone d'étude, les données explicatives proviennent de STATPOP et de la couche des bâtiments. Les points de collecte du canton de Jura constituent la variable à expliquer.
+
+
+### Chaîne de pré-traitement
+
+Certaines couches nécessitent une préparation au préalable avant de tourner le model builder sur QGIS. D'abord, seule la couche ayant les communes sera choisie dans `Limites administratives du Jura` et renommée sous `Communes_Jura`.
+
+Ajouter la couche de population par cellule de grille 100 x 100 m, `statistik-bevoelkerung_haushalte_2025_2056 — statistik-bevoelkerung_haushalte_2025_ha_2056`. Puisque celle-ci est trop chargée, l'extraire par localisation en couche source qui intersecte avec `Communes_Jura`. Ceci permet d'obtenir `STATPOP_Jura`.
+
+
+Il faut ensuite construire le model builder pour automatiser la création du tableau de données initiales à entrer plus tard lors de la modélisation.
+
+4 entrées de `Couche vecteur` sous le nom `Batiments`, `Grille_Jura`, `Points_collecte` et `STATPOP_Jura` en type de géométrie `Polygone`.
+
+### Préparation des données du bâti
+La surface des bâtiments est calculée à partir de la couche `Batiments` à l'aide de l'outil `Calculatrice de champ`, avec l'expression `$area`. Un nouveau champ `Bat_area` est crée pour représenter la superficie de chaque bâtiment en m².
+
+Les centroïdes des bâtiments sont ensuite générés avec l'outil `Centroïdes`, afin de représenter chaque bâtiment par un point et de faciliter leur dénombrement dans les cellules de la grille.
+
+### Calcul du nombre de bâtiments et de la surface bâtie par cellule
+L'outil `Joindre les attributs par localisation (résumé)` est utilisé pour calculer la surface bâtie totale dans chaque cellule de `Grille_Jura`. La somme des valeurs du champ `Bat_area` est calculée pour les bâtiments qui intersectent chaque cellule, afin d'obtenir la variable `Bat_area_sum`.
+
+Le nombre de bâtiments par cellule est ensuite calculé avec `Compter les points dans les polygones` en utilisant les centroïdes précédemment créés. Cette opération permet d'obtenir `NUMBAT`.
+
+Ces deux variables permettent de caractériser l'intensité du bâti dans chaque cellule de 500 x 500 m.
+
+### Identification des cellules contenant des points de collecte
+L'outil `Compter les points dans les polygones` est utilisé pour connaître le nombre de points de collecte présents dans chaque cellule de `Grille_Jura`. Le résultat est enregistré dans le champ `Grille_points`.
+
+Une variable binaire `Presence_collecte` est ensuite créée avec l'outil `Calculatrice de champ` avec l'expression `if("Grille_points" >= 1, 1, 0)`.
+
+Cette variable représente la variable à expliquer dans les modèles prédictifs.
+
+### Préparation des données démographiques STATPOP
+La couche `STATPOP_Jura` est utilisée pour calculer la population dans les cellules de 500 x 500 m.
+
+L'outil `Point dans la surface` permet de transformer chaque cellule `STATPOP` en un point, en conservant le champ `BBTOT` (nombre d'habitants).
+
+Cette transformation permet d'attribuer la population de chaque cellule de 100 m à une seule cellule de 500 m.
+
+### Calcul de la densité de population par cellule
+L'outil `Joindre les attributs par localisation (résumé)` est utilisé pour joindre tous les données démographiques dans `Grille_Jura`.
+
+La somme du champ `BBTOT` est calculée pour les points `STATPOP` contenus dans chaque cellule de 500 m. Le résultat est enregistré dans le champ `BBTOT_sum`, correspondant au nombre d'habitants de chaque cellule.
+
+La densité de population est ensuite calculée avec l'outil `Calculatrice de champ` avec `"BBTOT_sum" / (area($geometry) / 1000000)`.
+
+Cette opération permet d'obtenir la variable `Densite_pop`, en habitants/km², en tenant compte de la surface réelle des cellules.
+
+### Regroupement des variables et création de la table d'analyse
+Toutes les variables calculées sont finalement regroupées à l'aide de l'outil `Joindre les attributs par valeur de champ` en utilisant les identifiants `fid` des cellules.
+
+On a alors un tableau comportant : le nombre de bâtiments (`NUMBAT`), la surface bâtie totale (`Bat_area_sum`), la densité de population (`Densite_pop`) et la présence ou absence de points de collecte (`Presence_collecte`) pour chaque cellule de la grille.
+
+Les jointures conservent uniquement les attributs de la première entité correspondante (relation un à un).
+
+La couche finale `Table_Analyse` regroupe alors les variables nécessaires à la modélisation.
+
+
+## Résultats
 
 ### 2.1. Données brutes
 
 <img src="https://github.com/user-attachments/assets/7bf202a7-732d-4840-8dc0-7b4d2a20d10b"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
-
-Présence des points de collecte (`Presence_collecte`) : Permet d'identifier les unités spatiales dans lesquelles au moins un point de collecte est présent et d'observer leur répartition sur le territoire.
-
-Densité de population (`Densite_pop`) : permet de localiser les zones les plus peuplées et d'examiner si elles correspondent aux secteurs présentant des points de collecte.
-
-Nombre de bâtiments (`NUMBAT`) : Permet de représenter la concentration des constructions et de vérifier visuellement si les zones davantage bâties sont également celles où les points de collecte sont présents.
-
-Surface totale des bâtiments (`Bat_area_sum`) : Permet de compléter l'analyse du nombre de bâtiments en tenant compte de leur surface cumulée.
 
 Les cartes mettent en évidence une forte corrélation positive entre la densité de population et les caractéristiques du bâti. Les valeurs les plus élevées se concentrent logiquement dans les principaux zones urbaines et de peuplement du canton : la vallée de Delémont à l'est, la région de Porrentruy/Ajoie au nord-ouest et le plateau des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et d'altitude présentent des valeurs nulles ou très faibles.
 
@@ -74,8 +118,6 @@ Les cartes et les boxplots montrent une forte asymétrie des variables explicati
 
 Les corrélations de Spearman obtenues sur les données brutes entre `NUMBAT`, `Bat_area_sum` et `Densite_pop`, vont dans le sens de notre hypothèse de recherche. En effet, les valeurs positives, même si modérées, suggèrent que les secteurs présentant une plus forte concentration de population et de bâtiments tendent davantage à disposer d’un point de collecte.
 
-
-## 3. Modélisation
 
 ### 3.1. Comparaison des modèles
 
@@ -102,9 +144,6 @@ Bien que l'exactitude globale atteint 93.6% pour la régression logistique et 93
 
 Toutefois, ces performances restent modérées, ce qui peut s'expliquer par le fait que la densité de population, le nombre de bâtiments et la surface bâtie ne suffisent pas à eux seuls à prédire l'implantation exacte d'un point de collecte, qui dépend aussi de facteurs communaux, routiers et de répartition avec les cellules voisines.
 
-
-
-## 4. Analyse des résultats
 
 ### 4.1. Résidus
 
