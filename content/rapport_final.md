@@ -20,7 +20,7 @@ La variable à expliquer est la présence (1) ou l'absence (0) d'un point de col
 Les résultats seront cartographiés sous la forme d'une carte de probabilité représentant, pour chaque cellule de la grille, la probabilité estimée de présence d'un point de collecte. Les secteurs affichant les probabilités les plus élevées correspondront aux zones présentant des caractéristiques similaires à celles des secteurs où des points de collecte sont actuellement observés.
 
 
-### Géodonnées
+### 2.1. Géodonnées
 
 | Données | Source et lien | Incertitude de mesure ou résolution |
 |---|---|---|
@@ -32,7 +32,7 @@ Les résultats seront cartographiés sous la forme d'une carte de probabilité r
 Les limites communales de Jura servent à délimiter la zone d'étude, les données explicatives proviennent de STATPOP et de la couche des bâtiments. Les points de collecte du canton de Jura constituent la variable à expliquer.
 
 
-### Chaîne de pré-traitement
+### 2.2. Chaîne de pré-traitement
 
 Certaines couches nécessitent une préparation au préalable avant de tourner le model builder sur QGIS. D'abord, seule la couche ayant les communes sera choisie dans `Limites administratives du Jura` et renommée sous `Communes_Jura`.
 
@@ -43,33 +43,33 @@ Il faut ensuite construire le model builder pour automatiser la création du tab
 
 4 entrées de `Couche vecteur` sous le nom `Batiments`, `Grille_Jura`, `Points_collecte` et `STATPOP_Jura` en type de géométrie `Polygone`.
 
-### Préparation des données du bâti
+#### 2.2.1. Préparation des données du bâti
 La surface des bâtiments est calculée à partir de la couche `Batiments` à l'aide de l'outil `Calculatrice de champ`, avec l'expression `$area`. Un nouveau champ `Bat_area` est crée pour représenter la superficie de chaque bâtiment en m².
 
 Les centroïdes des bâtiments sont ensuite générés avec l'outil `Centroïdes`, afin de représenter chaque bâtiment par un point et de faciliter leur dénombrement dans les cellules de la grille.
 
-### Calcul du nombre de bâtiments et de la surface bâtie par cellule
+#### 2.2.2. Calcul du nombre de bâtiments et de la surface bâtie par cellule
 L'outil `Joindre les attributs par localisation (résumé)` est utilisé pour calculer la surface bâtie totale dans chaque cellule de `Grille_Jura`. La somme des valeurs du champ `Bat_area` est calculée pour les bâtiments qui intersectent chaque cellule, afin d'obtenir la variable `Bat_area_sum`.
 
 Le nombre de bâtiments par cellule est ensuite calculé avec `Compter les points dans les polygones` en utilisant les centroïdes précédemment créés. Cette opération permet d'obtenir `NUMBAT`.
 
 Ces deux variables permettent de caractériser l'intensité du bâti dans chaque cellule de 500 x 500 m.
 
-### Identification des cellules contenant des points de collecte
+#### 2.2.3. Identification des cellules contenant des points de collecte
 L'outil `Compter les points dans les polygones` est utilisé pour connaître le nombre de points de collecte présents dans chaque cellule de `Grille_Jura`. Le résultat est enregistré dans le champ `Grille_points`.
 
 Une variable binaire `Presence_collecte` est ensuite créée avec l'outil `Calculatrice de champ` avec l'expression `if("Grille_points" >= 1, 1, 0)`.
 
 Cette variable représente la variable à expliquer dans les modèles prédictifs.
 
-### Préparation des données démographiques STATPOP
+#### 2.2.4. Préparation des données démographiques STATPOP
 La couche `STATPOP_Jura` est utilisée pour calculer la population dans les cellules de 500 x 500 m.
 
 L'outil `Point dans la surface` permet de transformer chaque cellule `STATPOP` en un point, en conservant le champ `BBTOT` (nombre d'habitants).
 
 Cette transformation permet d'attribuer la population de chaque cellule de 100 m à une seule cellule de 500 m.
 
-### Calcul de la densité de population par cellule
+#### 2.2.5. Calcul de la densité de population par cellule
 L'outil `Joindre les attributs par localisation (résumé)` est utilisé pour joindre tous les données démographiques dans `Grille_Jura`.
 
 La somme du champ `BBTOT` est calculée pour les points `STATPOP` contenus dans chaque cellule de 500 m. Le résultat est enregistré dans le champ `BBTOT_sum`, correspondant au nombre d'habitants de chaque cellule.
@@ -78,7 +78,7 @@ La densité de population est ensuite calculée avec l'outil `Calculatrice de ch
 
 Cette opération permet d'obtenir la variable `Densite_pop`, en habitants/km², en tenant compte de la surface réelle des cellules.
 
-### Regroupement des variables et création de la table d'analyse
+#### 2.2.6. Regroupement des variables et création de la table d'analyse
 Toutes les variables calculées sont finalement regroupées à l'aide de l'outil `Joindre les attributs par valeur de champ` en utilisant les identifiants `fid` des cellules.
 
 On a alors un tableau comportant : le nombre de bâtiments (`NUMBAT`), la surface bâtie totale (`Bat_area_sum`), la densité de population (`Densite_pop`) et la présence ou absence de points de collecte (`Presence_collecte`) pour chaque cellule de la grille.
@@ -88,9 +88,9 @@ Les jointures conservent uniquement les attributs de la première entité corres
 La couche finale `Table_Analyse` regroupe alors les variables nécessaires à la modélisation.
 
 
-## Résultats
+## 3. Résultats
 
-### 2.1. Données brutes
+### 3.1. Analyse exploratoire
 
 <img src="https://github.com/user-attachments/assets/7bf202a7-732d-4840-8dc0-7b4d2a20d10b"
      alt="Analyse exploratoire"
@@ -100,52 +100,22 @@ Les cartes mettent en évidence une forte corrélation positive entre la densit�
 
 En revanche, la répartition des points de collecte (`Presence_collecte`) apparaît de manière plus hétérogène : bien que les zones équipées affichent en moyenne des densités et surfaces bâties nettement supérieures aux zones non équipées, certaines communes moins peuplées disposent davantage d'un accès aux points de collecte, tandis que des secteurs fortement peuplés en comptent proportionnellement peu (en raison notamment de la mutualisation des infrastructures urbaines ou de choix de gestion propres à chaque commune).
 
-
-### 2.2. Distributions statistiques (boxplots)
-
-<img src="https://github.com/user-attachments/assets/4426fdae-1cab-4fb9-9d16-4e341e2e03d2"
-     alt="Analyse exploratoire"
-     style="width: 100%; height: auto; object-fit: contain;" />
-
-Les cartes et les boxplots montrent une forte asymétrie des variables explicatives. En effet, la majorité des cellules de la grille du canton du Jura correspondent à des espaces forestiers ou agricoles non bâtis. Mais les cellules ayant au moins un point de collecte présentent des médianes plus élevées pour la densité de population et le bâti, concentrées dans les fonds de vallées et agglomérations.
-
-
-### 2.3. Corrélations de Spearman
-
 <img src="https://github.com/user-attachments/assets/ce2844c6-15eb-423a-b655-a278a38ed295"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Les corrélations de Spearman obtenues sur les données brutes entre `NUMBAT`, `Bat_area_sum` et `Densite_pop`, vont dans le sens de notre hypothèse de recherche. En effet, les valeurs positives, même si modérées, suggèrent que les secteurs présentant une plus forte concentration de population et de bâtiments tendent davantage à disposer d’un point de collecte.
+Les corrélations de Spearman obtenues vont dans le sens de notre hypothèse de recherche. En effet, les valeurs positives, même si modérées, suggèrent que les secteurs présentant une plus forte concentration de population et de bâtiments tendent davantage à disposer d’un point de collecte.
 
 
-### 3.1. Comparaison des modèles
+### 3.2. Modélisation spatiale
 
-<img src="https://github.com/user-attachments/assets/e7fcee68-d807-4bc2-818c-1ca7b231d75e"
+Deux modèles de classification ont été comparés : la régression logistique et la forêt aléatoire. Cette dernière a été sélectionnée pour ses meilleures performances sur le jeu de test avec une exactitude de 93.8%, un F1-score de 0.489 et une sensibilité de 0.415.
+
+<img src="https://github.com/user-attachments/assets/4e32afc6-ea5b-47f3-8a42-cc12cd9ff1dd"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6% pour la Régression logistique ou 93.8% pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9%. Or les exactitudes montrent tout de même une bonne détection des absences (681 et 678 vrais négatifs).
-
-
-### 3.2. Interprétation des valeurs des indicateurs
-
-<img src="https://github.com/user-attachments/assets/2ce598b3-7e68-4faf-9ffb-a6fbdf2f0f73"
-     alt="Analyse exploratoire"
-     style="width: 100%; height: auto; object-fit: contain;" />
-
-Pour la précision (58.6% pour LR / 59.5% pour RF), quand le modèle prédit une présence, il a raison environ dans un peu plus de la moitié des cas. Selon les données de base, il est possible de voir que les faux positifs (12 et 15 cellules) sont des endroits très peuplées et bâties qui ressemblent à des zones équipées, mais où aucun point de collecte est présent (ou le point est juste dans la cellule voisine). Ce serait donc les endroits qui constitueraient des emplacements potentiels pour l’implantation de nouveaux points de collecte, sous réserve d’une vérification de leur desserte actuelle et des besoins locaux.
-
-Pour la sensibilité (32.1% pour LR / 41.5% pour RF), sur les 53 présences réelles du jeu de test, la régression logistique en détecte environ un tiers, tandis que la forêt aléatoire en identifie un peu plus de 40%. Les modèles manquent respectivement 36 et 31 présences réelles (faux négatifs).
-
-Pour le F1-score (41.5% pour LR / 48.9% pour RF), la forêt aléatoire obtient un meilleur résultat car elle retrouve un peu plus de points existants (22 contre 17), mais avec quelques fausses détections supplémentaires (15 contre 12).
-
-Bien que l'exactitude globale atteint 93.6% pour la régression logistique et 93.8% pour la forêt aléatoire, cette valeur est fortement influencée par le déséquilibre des classes. La classe Présence montre que la forêt aléatoire offre une meilleure précision, sensibilité et F1-score que la régression logistique, en détectant davantage de points réels.
-
-Toutefois, ces performances restent modérées, ce qui peut s'expliquer par le fait que la densité de population, le nombre de bâtiments et la surface bâtie ne suffisent pas à eux seuls à prédire l'implantation exacte d'un point de collecte, qui dépend aussi de facteurs communaux, routiers et de répartition avec les cellules voisines.
-
-
-### 4.1. Résidus
+La carte des prédictions montre une structure géographique plutôt bien marquée. La majorité des cellules présentent de faibles probabilités de présence en jaune pâle, dont les zones rurales et forestières. Ceci suggère que le modèle associe les faibles probabilités de présence aux secteurs peu bâtis. Les plus fortes probabilités, à l'inverse, sont représentées en bleu foncé et semblent se concentrer le long des principaux axes d'urbanisation et dans les fonds de vallée du canton (Delémont, Porrentruy/Ajoie et Franches-Montagnes).
 
 <img src="https://github.com/user-attachments/assets/d8284ff3-cf31-4117-9998-688445112d0a"
      alt="Analyse exploratoire"
@@ -162,25 +132,14 @@ Ces résultats suggèrent que le modèle représente mieux les absences que les 
 Enfin, cette analyse complète les indicateurs de performance en apportant une dimension spatiale à l'évaluation du modèle. Mais les résidus étant calculés sur l'ensemble du canton, ils ne permettent pas à eux seuls d'évaluer les performances du modèle sur de nouvelles données.
 
 
-### 4.2. Prédictions
+### 3.3. Incertitudes
 
-<img src="https://github.com/user-attachments/assets/4e32afc6-ea5b-47f3-8a42-cc12cd9ff1dd"
-     alt="Analyse exploratoire"
-     style="width: 100%; height: auto; object-fit: contain;" />
-
-La carte montre une structure géographique plutôt bien marquée. La majorité des cellules présentent de faibles probabilités de présence en jaune pâle, dont les zones rurales et forestières. Ceci suggère que le modèle associe les faibles probabilités de présence aux secteurs peu bâtis. Les plus fortes probabilités, à l'inverse, sont représentées en bleu foncé et semblent se concentrer le long des principaux axes d'urbanisation et dans les fonds de vallée du canton (Delémont, Porrentruy/Ajoie et Franches-Montagnes).
-
-
-
-### 4.3. Incertitudes
 <img src="https://github.com/user-attachments/assets/ff1d008a-fa4d-4a21-9425-954ef1ee2e60"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
 Similairement à la probabilité prédite, les secteurs peu urbanisés présentent généralement une incertitude faible, tandis que les valeurs les plus élevées semblent se concentrer dans certaines zones périurbaines, particulièrement autour des villages et en périphérie des centres urbains. La plus grande variabilité des prédictions entre les arbres dans ces secteurs, peut s'expliquer par le fait que les caractéristiques démographiques et bâties peuvent être plus contrastées. Cette incertitude traduit donc un désaccord entre les estimations des arbres.
 
-
-### 4.4. Evaluation des incertitudes
 
 <img src="https://github.com/user-attachments/assets/4a43da6a-8a86-4263-8f0b-feb7ba10540a"
      alt="Analyse exploratoire"
@@ -198,19 +157,11 @@ Enfin, la carte des résidus met en évidence deux types d'écarts : des résidu
 
 
 
-## 5. Conclusion
-La modélisation spatiale à l'échelle d'une grille de 500 m × 500 m (3 726 cellules) montre que la répartition spatiale des points de collecte suit globalement la répartition de densité de population (Densite_pop) et l'intensité du bâti (NUMBAT, Bat_area_sum).
+## 4. Conclusion
 
-L'utilisation des données `STATPOP` a permis de calculer la densité de population à l'échelle d'une cellule de 500 m plutôt qu'à celle des communes, permettant d'avoir une représentation plus précise des données démographiques. Les secteurs présentant la probabilité la plus élevée (p > 0.6) sont principalement dans certains pôles urbains et fonds de vallée du canton, en particulier au Delémont à l'est, l'agglomération de Porrentruy et la plaine d'Ajoie au nord-ouest, ainsi que les principaux centres des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et zones en altitude où il y a peu de surfaces bâties, montrent de faibles probabilité et incertitude.
+La modélisation spatiale à l'échelle d'une grille de 500 × 500 m montre que les secteurs présentant une forte densité de population et une concentration de bâti élevée, ont tendance à avoir une probabilité plus importante d'avoir un point de collecte. Les probabilités prédites les plus élevées se concentrent principalement dans les pôles urbains du canton du Jura, notamment autour de Delémont, Porrentruy et Franches-Montagnes.
 
-Pour les modèles utilisés, l'exactitude globale élevée sur le jeu de test (93.6% pour la régression logistique et 93.8% pour la forêt aléatoire) suggère surtout leur capacité à identifier correctement les zones sans point de collecte dans un jeu de données fortement déséquilibré (environ 93% d'absences contre 7% de présence). La forêt aléatoire a été retenue comme modèle final car elle montrait un meilleur compromis entre la précision et la sensibilité (F1-score de 0.489 contre 0.415 pour la régression logistique et sensibilité de 0.415 contre 0.321). Toutefois, les résultats du bootstrap montrent que ceci doit être interprété avec prudence car les performances peuvent varier selon les observations utilisées.
+Ces résultats soutiennent partiellement l'hypothèse initiale, selon laquelle la densité de population, le nombre de bâtiments et la surface bâtie sont associés à une probabilité plus élevée de présence de points de collecte. Mais selon les performances des modèles, surtout la sensibilité modérée, il est possible de dire que ces variables ne suffisent pas à expliquer entièrement leur répartition spatiale.
 
-Pour finir, les résultats obtenus soutiennent partiellement l'hypothèse initiale. Les secteurs présentant une forte densité de population et une intensité du bâti élevée tendent à avoir une probabilité plus importante d'accueillir un point de collecte. Toutefois, les performances des modèles montrent que ces variables ne suffisent pas à expliquer leur répartition spatiale.
+Plusieurs limites peuvent expliquer ces résultats, comme le déséquilibre des données (7% de présences), l'effet d'échelle lié à la grille de 500 m et l'absence de certaines variables explicatives. L'intégration de variables telles que l'accessibilité routière, l'affectation du sol et le voisinage, pourrait améliorer les prédictions et permettre de mieux comprendre les facteurs influençant l'implantation des points de collecte.
 
-Ceci peut notamment provenir des limites de ce projet :
-
-- Il y a un effet d'échelle et de voisinage. C'est-à-dire que l'analyse cellule par cellule ne prend pas en compte le fait qu'un point de collecte peut également désservir les cellules adjacentes. L'ajout de variables de voisinage (rayon de 500 m à 1 km par exemple) pourrait améliorer les performances du modèle.
-
-- D'autres variables explicatives qui n'ont pas été prises en compte ici, peuvent aussi améliorer la performance du modèle puisque l'implantation réelle dépend également de critères d'accessibilité routière (distance aux routes principales, parkings), de l'affectation du sol (zones industrielles, commerciales ou touristiques) et des choix d'organisation propres à chaque commune.
-
-- Comme seulement 7% des cellules contiennent un point de collecte, les modèles ont tendance à privilégier les prédicrtions d'absence, ce qui peut expliquer la sensibilité modérée. Pour améliorer ceci, abaisser le seuil de décision de 0.5 en utilisant le jeu de validation ou ajouter des variables tenant compte du voisinage (comme la population dans un rayon de 1 km autour de chaque cellule de la grille), serait une possibilité.
