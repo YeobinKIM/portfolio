@@ -63,8 +63,16 @@ En revanche, la répartition des points de collecte (`Presence_collecte`) appara
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Les cartes et les boxplots montrent une forte asymétrie des variables explicatives. En effet, la majorité des cellules de la grille du canton du Jura correspondent à des espaces forestiers ou agricoles non bâtis. Mais les cellules ayant au moins un point de collecte présentent des médianes plus élevées pour la densité de population et le bâti, concentrées dans les fonds de vallées et agglomérations. Les corrélations de Spearman confirment une colinéarité positive importante entre `NUMBAT`, `Bat_area_sum` et `Densite_pop`, ainsi qu'une association positive modérée avec la présence de points de collecte.
+Les cartes et les boxplots montrent une forte asymétrie des variables explicatives. En effet, la majorité des cellules de la grille du canton du Jura correspondent à des espaces forestiers ou agricoles non bâtis. Mais les cellules ayant au moins un point de collecte présentent des médianes plus élevées pour la densité de population et le bâti, concentrées dans les fonds de vallées et agglomérations.
 
+
+### 2.3. Corrélations de Spearman
+
+<img src="https://github.com/user-attachments/assets/ce2844c6-15eb-423a-b655-a278a38ed295"
+     alt="Analyse exploratoire"
+     style="width: 100%; height: auto; object-fit: contain;" />
+
+Les corrélations de Spearman obtenues sur les données brutes entre `NUMBAT`, `Bat_area_sum` et `Densite_pop`, vont dans le sens de notre hypothèse de recherche. En effet, les valeurs positives, même si modérées, suggèrent que les secteurs présentant une plus forte concentration de population et de bâtiments tendent davantage à disposer d’un point de collecte.
 
 
 ## 3. Modélisation
@@ -158,7 +166,9 @@ L'utilisation des données `STATPOP` a permis de calculer la densité de populat
 
 Pour les modèles utilisés, l'exactitude globale élevée sur le jeu de test (93.6% pour la régression logistique et 93.8% pour la forêt aléatoire) suggère surtout leur capacité à identifier correctement les zones sans point de collecte dans un jeu de données fortement déséquilibré (environ 93% d'absences contre 7% de présence). La forêt aléatoire a été retenue comme modèle final car elle montrait un meilleur compromis entre la précision et la sensibilité (F1-score de 0.489 contre 0.415 pour la régression logistique et sensibilité de 0.415 contre 0.321). Toutefois, les résultats du bootstrap montrent que ceci doit être interprété avec prudence car les performances peuvent varier selon les observations utilisées.
 
-Pour finir, il existe tout de même des limites :
+Pour finir, les résultats obtenus soutiennent partiellement l'hypothèse initiale. Les secteurs présentant une forte densité de population et une intensité du bâti élevée tendent à avoir une probabilité plus importante d'accueillir un point de collecte. Toutefois, les performances des modèles montrent que ces variables ne suffisent pas à expliquer leur répartition spatiale.
+
+Ceci peut notamment provenir des limites de ce projet :
 
 - Il y a un effet d'échelle et de voisinage. C'est-à-dire que l'analyse cellule par cellule ne prend pas en compte le fait qu'un point de collecte peut également désservir les cellules adjacentes. L'ajout de variables de voisinage (rayon de 500 m à 1 km par exemple) pourrait améliorer les performances du modèle.
 
