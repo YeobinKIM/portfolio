@@ -2,32 +2,43 @@
 
 L'objectif principal de ce projet est de répondre à la question de recherche : **Quels secteurs du canton du Jura présentent la plus forte probabilité de contenir un point de collecte en fonction des caractéristiques démographiques et urbanistiques ?**
 
+
+ **Hypothèse :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante, ont une probabilité plus élevée d'avoir un point de collecte. Ces variables sont considérés comme des indicateurs de la concentration des activités humaines et des besoins potentiels en infrastructures de collecte.
+
+
+Les données de départ ont été sélectionnées selon :
+
+- Limites administratives du Jura, Communes Jura, swisstopo, vecteur (polygones), https://www.geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/721E8560-D7C1-4AAD-B323-805988881DBB, 28.10.2026, MN95, 1:100, variable d'entrée et habillage de la carte.
+
+- Statistique de la population et des ménages (STATPOP), Population par hectare, Office fédéral de la statistique (OFS GEOSTAT), vecteur (grille de 100 × 100 m, GeoPackage), https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025, 21.12.2026, MN95, / , variable d'entrée et explicative.
+
+- Lieux de collecte des déchets, Points collecte, Canton du Jura, vecteur (points), https://opendata.swiss/fr/dataset/lieux-de-collecte-des-dechets-urbains, 28.10.2026, MN95, / , variable d'entrée et variable à expliquer.
+
+- Gebäude Footprint, Bâtiments, swissTLM3D, swisstopo, vecteur (polygones), https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d, 28.10.2026, MN95, 1:5000 à 1:25000, variable d'entrée et explicative.
+
+
+## 1. Contexte
+
+### 1.1. But de recherche
+
 Les points de collecte jouent un rôle important dans la gestion des déchets recyclables et dans l'accessibilité des services de recyclage pour la population. Une répartition spatiale adaptée de ces infrastructures permet de limiter les distances de déplacement des usagers et de favoriser leur utilisation. Dans un territoire comme le canton du Jura, caractérisé par une répartition inégale de la population et de l'urbanisation, certains secteurs peuvent présenter des caractéristiques plus favorables à l'implantation de points de collecte que d'autres.
 
 Répondre à cette question permet de mieux comprendre les facteurs associés à la localisation actuelle des points de collecte et d'identifier d'éventuels secteurs présentant des caractéristiques similaires. Ceci peut contribuer à la planification territoriale et à l'amélioration de l'accessibilité aux infrastructures de recyclage.
+
+### 1.2. Méthodologie
 
 Un modèle de classification supervisée sera utilisé pour estimer la probabilité de présence d'un point de collecte dans un secteur du canton du Jura, après comparaison des résultats des modèles Random Forest et Régression logistique. Ces types de modèle est adapté à la problématique puisque la variable à prédire est binaire (présence ou absence d'un point de collecte) et qu'ils permettent d'identifier les relations entre les caractéristiques démographiques et urbanistiques d'un secteur, ainsi que la localisation des points de collecte déjà existants.
 
 La variable à expliquer est la présence (1) ou l'absence (0) d'un point de collecte dans une cellule de grille de 500 m x 500 m. Le modèle se basera sur les variables explicatives: densité de population, nombre de bâtiments et surface bâtie totale.
 
+### 1.3. Résultat final
+
 Les résultats seront cartographiés sous la forme d'une carte de probabilité représentant, pour chaque cellule de la grille, la probabilité estimée de présence d'un point de collecte. Les secteurs affichant les probabilités les plus élevées correspondront aux zones présentant des caractéristiques similaires à celles des secteurs où des points de collecte sont actuellement observés.
 
-**Hypothèse :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante, ont une probabilité plus élevée d'avoir un point de collecte. Ces variables sont considérés comme des indicateurs de la concentration des activités humaines et des besoins potentiels en infrastructures de collecte.
 
-Les données de départ ont été sélectionnées selon :
+## 2. Analyse exploratoire
 
-     - Limites administratives du Jura, Communes Jura, swisstopo, vecteur (polygones), https://www.geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/721E8560-D7C1-4AAD-B323-805988881DBB, 28.10.2026, MN95, 1:100, variable d'entrée et habillage de la carte.
-
-     - Statistique de la population et des ménages (STATPOP), Population par hectare, Office fédéral de la statistique (OFS GEOSTAT), vecteur (grille de 100 × 100 m, GeoPackage), https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025, 21.12.2026, MN95, / , variable d'entrée et explicative.
-
-     - Lieux de collecte des déchets, Points collecte, Canton du Jura, vecteur (points), https://opendata.swiss/fr/dataset/lieux-de-collecte-des-dechets-urbains, 28.10.2026, MN95, / , variable d'entrée et variable à expliquer.
-
-     - Gebäude Footprint, Bâtiments, swissTLM3D, swisstopo, vecteur (polygones), https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d, 28.10.2026, MN95, 1:5000 à 1:25000, variable d'entrée et explicative.
-
-
-## Analyse exploratoire
-
-### Données brutes
+### 2.1. Données brutes
 
 <img src="https://github.com/user-attachments/assets/7bf202a7-732d-4840-8dc0-7b4d2a20d10b"
      alt="Analyse exploratoire"
@@ -46,7 +57,7 @@ Les cartes mettent en évidence une forte corrélation positive entre la densit�
 En revanche, la répartition des points de collecte (`Presence_collecte`) apparaît de manière plus hétérogène : bien que les zones équipées affichent en moyenne des densités et surfaces bâties nettement supérieures aux zones non équipées, certaines communes moins peuplées disposent davantage d'un accès aux points de collecte, tandis que des secteurs fortement peuplés en comptent proportionnellement peu (en raison notamment de la mutualisation des infrastructures urbaines ou de choix de gestion propres à chaque commune).
 
 
-### Distributions statistiques (boxplots)
+### 2.2. Distributions statistiques (boxplots)
 
 <img src="https://github.com/user-attachments/assets/4426fdae-1cab-4fb9-9d16-4e341e2e03d2"
      alt="Analyse exploratoire"
@@ -56,9 +67,9 @@ Les cartes et les boxplots montrent une forte asymétrie des variables explicati
 
 
 
-## Modélisation
+## 3. Modélisation
 
-### Comparaison des modèles
+### 3.1. Comparaison des modèles
 
 <img src="https://github.com/user-attachments/assets/e7fcee68-d807-4bc2-818c-1ca7b231d75e"
      alt="Analyse exploratoire"
@@ -67,7 +78,7 @@ Les cartes et les boxplots montrent une forte asymétrie des variables explicati
 Sur les 746 cellules du jeu de test, 693 sont des absences réelles mais il n'y a que 53 qui sont des présences réelles. L'exactitude de 93.6% pour la Régression logistique ou 93.8% pour la Forêt aléatoire est donc très légèrement au-dessus du seuil qu'un modèle naïf prédirait, qui donnerait une exactitude de 693/746 = 92.9%. Or les exactitudes montrent tout de même une bonne détection des absences (681 et 678 vrais négatifs).
 
 
-### Interprétation des valeurs des indicateurs
+### 3.2. Interprétation des valeurs des indicateurs
 
 <img src="https://github.com/user-attachments/assets/2ce598b3-7e68-4faf-9ffb-a6fbdf2f0f73"
      alt="Analyse exploratoire"
@@ -85,9 +96,9 @@ Toutefois, ces performances restent modérées, ce qui peut s'expliquer par le f
 
 
 
-## Analyse des résultats
+## 4. Analyse des résultats
 
-### Résidus
+### 4.1. Résidus
 
 <img src="https://github.com/user-attachments/assets/d8284ff3-cf31-4117-9998-688445112d0a"
      alt="Analyse exploratoire"
@@ -104,7 +115,7 @@ Ces résultats suggèrent que le modèle représente mieux les absences que les 
 Enfin, cette analyse complète les indicateurs de performance en apportant une dimension spatiale à l'évaluation du modèle. Mais les résidus étant calculés sur l'ensemble du canton, ils ne permettent pas à eux seuls d'évaluer les performances du modèle sur de nouvelles données.
 
 
-### Prédictions
+### 4.2. Prédictions
 
 <img src="https://github.com/user-attachments/assets/4e32afc6-ea5b-47f3-8a42-cc12cd9ff1dd"
      alt="Analyse exploratoire"
@@ -114,7 +125,7 @@ La carte montre une structure géographique plutôt bien marquée. La majorité 
 
 
 
-### Incertitudes
+### 4.3. Incertitudes
 <img src="https://github.com/user-attachments/assets/ff1d008a-fa4d-4a21-9425-954ef1ee2e60"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
@@ -122,7 +133,7 @@ La carte montre une structure géographique plutôt bien marquée. La majorité 
 Similairement à la probabilité prédite, les secteurs peu urbanisés présentent généralement une incertitude faible, tandis que les valeurs les plus élevées semblent se concentrer dans certaines zones périurbaines, particulièrement autour des villages et en périphérie des centres urbains. La plus grande variabilité des prédictions entre les arbres dans ces secteurs, peut s'expliquer par le fait que les caractéristiques démographiques et bâties peuvent être plus contrastées. Cette incertitude traduit donc un désaccord entre les estimations des arbres.
 
 
-### Evaluation des incertitudes
+### 4.4. Evaluation des incertitudes
 
 <img src="https://github.com/user-attachments/assets/4a43da6a-8a86-4263-8f0b-feb7ba10540a"
      alt="Analyse exploratoire"
@@ -140,7 +151,7 @@ Enfin, la carte des résidus met en évidence deux types d'écarts : des résidu
 
 
 
-### Conclusion
+## 5. Conclusion
 La modélisation spatiale à l'échelle d'une grille de 500 m × 500 m (3 726 cellules) montre que la répartition spatiale des points de collecte suit globalement la répartition de densité de population (Densite_pop) et l'intensité du bâti (NUMBAT, Bat_area_sum).
 
 L'utilisation des données `STATPOP` a permis de calculer la densité de population à l'échelle d'une cellule de 500 m plutôt qu'à celle des communes, permettant d'avoir une représentation plus précise des données démographiques. Les secteurs présentant la probabilité la plus élevée (p > 0.6) sont principalement dans certains pôles urbains et fonds de vallée du canton, en particulier au Delémont à l'est, l'agglomération de Porrentruy et la plaine d'Ajoie au nord-ouest, ainsi que les principaux centres des Franches-Montagnes au sud-ouest. À l'inverse, les espaces agricoles, forestiers et zones en altitude où il y a peu de surfaces bâties, montrent de faibles probabilité et incertitude.
