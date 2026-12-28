@@ -17,7 +17,9 @@ Les points de collecte jouent un rôle important dans la gestion des déchets re
 
 Répondre à cette question permet de mieux comprendre les facteurs associés à la localisation actuelle des points de collecte et d'identifier d'éventuels secteurs présentant des caractéristiques similaires. Ceci peut contribuer à la planification territoriale et à l'amélioration de l'accessibilité aux infrastructures de recyclage.
 
- **Hypothèse :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante, ont une probabilité plus élevée d'avoir un point de collecte. Ces variables sont considérés comme des indicateurs de la concentration des activités humaines et des besoins potentiels en infrastructures de collecte.
+ **Hypothèse 1 :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante devraient avoir une probabilité plus élevée de contenir un point de collecte.
+
+ **Hypothèse 2 :** La présence des points de collecte ne dépendrait pas uniquement des caractéristiques démographiques et urbanistiques. D'autres facteurs (variables explicatives) pourraient également influencer leur répartition spatiale.
 
 
 ## 2. Méthodologie
@@ -168,11 +170,11 @@ Enfin, la carte des résidus met en évidence deux types d'écarts : des résidu
 
 ## 4. Conclusion
 
-La modélisation spatiale à l'échelle d'une grille de 500 × 500 m montre que les secteurs présentant une forte densité de population et une concentration de bâti élevée, ont tendance à avoir une probabilité plus importante d'avoir un point de collecte. Les probabilités prédites les plus élevées se concentrent principalement dans les pôles urbains du canton du Jura, notamment autour de Delémont, Porrentruy et Franches-Montagnes.
+La modélisation spatiale sur la grille de 500 × 500 m montre que les secteurs présentant une forte densité de population et une concentration de bâti élevée, ont tendance à avoir une probabilité plus importante d'avoir un point de collecte. Les probabilités prédites les plus élevées se concentrent principalement dans les pôles urbains du canton du Jura comme Delémont, Porrentruy et Franches-Montagnes.
 
-Ces résultats soutiennent partiellement l'hypothèse initiale, selon laquelle la densité de population, le nombre de bâtiments et la surface bâtie sont associés à une probabilité plus élevée de présence de points de collecte. Mais selon les performances des modèles, surtout la sensibilité modérée, il est possible de dire que ces variables ne suffisent pas à expliquer entièrement leur répartition spatiale.
+Ces résultats soutiennent partiellement la première hypothèse, la densité de population, le nombre de bâtiments et la surface bâtie totale sont associés à une probabilité plus élevée de présence de points de collecte. Mais selon les performances des modèles, surtout la sensibilité modérée, il est possible de dire que ces variables ne suffisent pas à expliquer entièrement leur répartition spatiale.
 
-Plusieurs limites peuvent expliquer ces résultats, comme le déséquilibre des données (7% de présences), l'effet d'échelle lié à la grille de 500 m et l'absence de certaines variables explicatives. L'intégration de variables telles que l'accessibilité routière, l'affectation du sol et le voisinage, pourrait améliorer les prédictions et permettre de mieux comprendre les facteurs influençant l'implantation des points de collecte.
+La deuxième hypothèse reste alors plausible : d'autres facteurs peuvent influencer la localisation des points de collecte, mais ceci ne peut pas être confirmée par cette étude car ces facteurs n'ont pas été directement intégrés dans la modélisation. Plusieurs limites peuvent expliquer les résultats obtenus, comme le déséquilibre des données (7% de présences), l'effet d'échelle lié à la grille de 500 m et l'absence de certaines variables explicatives. L'intégration de variables telles que l'accessibilité routière, l'organisation communale et la proximité des infrastructures situées dans les cellules voisines, pourrait améliorer les prédictions et permettre de mieux comprendre les facteurs influençant l'implantation des points de collecte.
 
 
 
