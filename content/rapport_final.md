@@ -143,7 +143,7 @@ Enfin, cette analyse complète les indicateurs de performance en apportant une d
 
 ### 3.3. Incertitudes
 
-<img src="https://github.com/user-attachments/assets/ff1d008a-fa4d-4a21-9425-954ef1ee2e60"
+<img src="https://github.com/user-attachments/assets/31b41c7d-8b4d-48ea-8df0-fa25778283e5"
      alt="Incertitudes"
      style="width: 100%; height: auto; object-fit: contain;" />
 
