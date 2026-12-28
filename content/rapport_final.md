@@ -154,24 +154,18 @@ Similairement à la probabilité prédite, les secteurs peu urbanisés présente
      alt="Incertitudes"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-L'incertitude des performances des modèles a été évaluée afin d'estimer un intervalle de confiance à 95% pour le F1-score. Celui-ci est de [0.269, 0.534] pour la régression logistique avec un F1-score de 0.415, puis de [0.361, 0.602] et 0.489 pour la forêt aléatoire.
+L'estimation bootstrap du F1-score (IC 95 %) donne 0.415 [0.269, 0.534] pour la régression logistique et 0.489 [0.361, 0.602] pour la forêt aléatoire. Ces intervalles larges suggèrent la forte sensibilité au rééchantillonnage à cause du faible nombre de présences dans le jeu de test (53/746). Mais ces résultats seuls ne suffisent pas pour savoir si cette différence est statistiquement significative.
 
-La largeur de ces intervalles peut notamment s'expliquer par le faible nombre de présences réelles dans le jeu de test (53 sur 746). Les performances restent donc assez variables selon les observations rééchantillonnées.
-
-Par ailleurs, même si la forêt aléatoire présente un F1-score supérieur à celui de la régression logistique, ces résultats seuls ne suffisent pas pour savoir si cette différence est statistiquement significative.
-
-Pour conclure, la carte des probabilités prédites montre que les valeurs les plus élevées sont principalement concentrés dans certains secteurs urbanisés du canton du Jura, tandis que les espaces moins urbanisés ont généralement des probabilités faibles. La carte d'incertitude montre une faible variabilité des probabilités prédites dans de nombreux secteurs avec peu de bâtis, tandis que les intervalles bootstrap à 95% sont plus larges dans certaines zones périurbaines et autour des villages.
-
-Enfin, la carte des résidus met en évidence deux types d'écarts : des résidus positifs (rouge), correspondant à des cellules où la présence réelle d'un point de collecte est sous-estimée et des résidus négatifs (bleu), pour lorsqu'elle est surestimée. Certains de ces écarts pourraient notamment être liés au fait que l'étude se fait par cellule d'une grille de 500 m, un point de collecte peut se situer dans la cellule voisine, par exemple. Mais cette représentation cartographique introduit aussi une incertitude de visualisation. Les valeurs sont représentées de manière uniforme à l'intérieur de chaque cellule, ce qui masque les variations spatiales à une échelle plus petite. De plus, les palettes de couleurs graduées simplifient visuellement les différences entre les probabilités estimées.
+Pour la représentation cartographique, l'incertitude de visualisation reste présente : l'agrégation en cellules de 500 m masque la variabilité intra-cellulaire, et les palettes graduées atténuent les contrastes entre probabilités proches.
 
 
 ## 4. Conclusion
 
-La modélisation spatiale sur la grille de 500 × 500 m montre que les secteurs présentant une forte densité de population et une concentration de bâti élevée, ont tendance à avoir une probabilité plus importante d'avoir un point de collecte. Les probabilités prédites les plus élevées se concentrent principalement dans les pôles urbains du canton du Jura comme Delémont, Porrentruy et Franches-Montagnes.
+La modélisation sur la grille de 500 × 500 m montre que les probabilités prédites de présence d'un point de collecte se concentrent surtout dans les endroits urbanisés du canton du Jura (Delémont, Porrentruy, Franches-Montagnes) et restent faibles dans les secteurs peu bâtis. La carte d'incertitude montre une faible variabilité dans les zones peu urbanisées, mais des intervalles bootstrap à 95 % plus larges dans les espaces périurbains et autour des villages. Pour les résidus, ils opposent des sous-estimations (rouge) et des surestimations (bleu), pouvant provenir des effets de voisinage ou de découpage de grille.
 
-Ces résultats soutiennent partiellement la première hypothèse, la densité de population, le nombre de bâtiments et la surface bâtie totale sont associés à une probabilité plus élevée de présence de points de collecte. Mais selon les performances des modèles, surtout la sensibilité modérée, il est possible de dire que ces variables ne suffisent pas à expliquer entièrement leur répartition spatiale.
+Ces résultats soutiennent partiellement la première hypothèse : la densité de population, le nombre de bâtiments et la surface bâtie totale sont associés à une probabilité plus élevée de présence de points de collecte, mais leur sensibilité modérée montre qu'ils ne suffisent pas à expliquer toute la répartition spatiale. La deuxième hypothèse reste donc plausible, sans pouvoir être confirmée ici puisque ces facteurs n'ont pas été directement intégrés dans la modélisation.
 
-La deuxième hypothèse reste alors plausible : d'autres facteurs peuvent influencer la localisation des points de collecte, mais ceci ne peut pas être confirmée par cette étude car ces facteurs n'ont pas été directement intégrés dans la modélisation. Plusieurs limites peuvent expliquer les résultats obtenus, comme le déséquilibre des données (7% de présences), l'effet d'échelle lié à la grille de 500 m et l'absence de certaines variables explicatives. L'intégration de variables telles que l'accessibilité routière, l'organisation communale et la proximité des infrastructures situées dans les cellules voisines, pourrait améliorer les prédictions et permettre de mieux comprendre les facteurs influençant l'implantation des points de collecte.
+Plusieurs limites peuvent expliquer les résultats obtenus, le déséquilibre des classes (7% de présences), l'effet d'échelle de la grille et de visualisation. L'ajout des facteurs d'accessibilité routière, d'organisation communale et de proximité des cellules voisines, pourrait améliorer les prédictions et permettre de mieux comprendre les facteurs influençant l'implantation des points de collecte.
 
 
 
