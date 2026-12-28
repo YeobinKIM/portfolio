@@ -147,7 +147,7 @@ Enfin, cette analyse complète les indicateurs de performance en apportant une d
      alt="Incertitudes"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-Similairement à la probabilité prédite, les secteurs peu urbanisés présentent généralement une incertitude faible, tandis que les valeurs les plus élevées semblent se concentrer dans certaines zones périurbaines, particulièrement autour des villages et en périphérie des centres urbains. La plus grande variabilité des prédictions entre les arbres dans ces secteurs, peut s'expliquer par le fait que les caractéristiques démographiques et bâties peuvent être plus contrastées. Cette incertitude traduit donc un désaccord entre les estimations des arbres.
+Similairement à la probabilité prédite, les secteurs peu urbanisés présentent généralement une incertitude faible, tandis que les valeurs les plus élevées semblent se concentrer dans certaines zones périurbaines, particulièrement autour des villages et en périphérie des centres urbains. La plus grande variabilité des probabilités prédites dans ces secteurs peut s'expliquer par le fait que les caractéristiques démographiques et bâties sont plus contrastées. Cette incertitude traduit une plus grande sensibilité des prédictions aux variations de l'échantillon d'entraînement.
 
 
 <img src="https://github.com/user-attachments/assets/4a43da6a-8a86-4263-8f0b-feb7ba10540a"
