@@ -165,7 +165,7 @@ Plusieurs limites peuvent expliquer les résultats obtenus, le déséquilibre de
 
 ## 5. Données et métadonnées
 
-Le projet complet avec les géodonnées, le notebook, le modèle QGIS et les fichiers nécessaires à sa reproduction, est disponible dans [Lien de téléchargement dossier](https://unils-my.sharepoint.com/:u:/r/personal/lucy_kim_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Flucy%5Fkim%5Funil%5Fch%2FDocuments%2FKIM%5FLucy%5Fprojet%2Ezip&parent=%2Fpersonal%2Flucy%5Fkim%5Funil%5Fch%2FDocuments&share=cQqoHwAoHoCkS5yixmJ1jL2PEgUDfsEuMbkT9RkrgtbcuLvzjg)
+Le projet complet avec les géodonnées, le notebook, le modèle QGIS et les fichiers nécessaires à sa reproduction, est disponible dans [Lien de téléchargement dossier](https://unils-my.sharepoint.com/:u:/r/personal/lucy_kim_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Flucy%5Fkim%5Funil%5Fch%2FDocuments%2FKIM%5FLucy%5Fprojet%2Ezip&parent=%2Fpersonal%2Flucy%5Fkim%5Funil%5Fch%2FDocuments&share=cQrbaDe33SqESZv8uQ9IMd2OEgUD4QCKd84RhZhvPEunIohmiw)
 
 
 ## 6. Annexe
