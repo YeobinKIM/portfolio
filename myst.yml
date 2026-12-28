@@ -2,7 +2,7 @@
 version: 1
 project:
   id: 6322b926-b979-4617-ac7a-61ef8b2efc01
-  # title: Prénom NOM
+  # title: Lucy KIM
   # description:
   # keywords: []
   # authors: []
@@ -11,7 +11,7 @@ project:
     - file: content/apropos.md
     - file: content/portfolio.md
     - file: content/rapport_final.md
-    - file: content/mon_projet.ipynb
+    - file: content/notebook_maitre.ipynb
     
 site:
   template: book-theme
