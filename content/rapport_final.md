@@ -13,9 +13,9 @@
 
 L'objectif principal de ce projet est de répondre à la question de recherche : **Quels secteurs du canton du Jura présentent la plus forte probabilité de contenir un point de collecte en fonction des caractéristiques démographiques et urbanistiques ?**
 
-Les points de collecte jouent un rôle important dans la gestion des déchets recyclables et dans l'accessibilité des services de recyclage pour la population. Une répartition spatiale adaptée de ces infrastructures permet de limiter les distances de déplacement des usagers et de favoriser leur utilisation. Dans un territoire comme le canton du Jura, caractérisé par une répartition inégale de la population et de l'urbanisation, certains secteurs peuvent présenter des caractéristiques plus favorables à l'implantation de points de collecte que d'autres.
+Dans le canton du Jura, la répartition inégale de la population et de l'urbanisation peut influencer la localisation des points de collecte des déchets recyclables. Une répartition adaptée de ces infrastructures permettrait d'améliorer leur accessibilité et de limiter les déplacements des usagers.
 
-Répondre à cette question permet de mieux comprendre les facteurs associés à la localisation actuelle des points de collecte et d'identifier d'éventuels secteurs présentant des caractéristiques similaires. Ceci peut contribuer à la planification territoriale et à l'amélioration de l'accessibilité aux infrastructures de recyclage.
+L'objectif de cette étude est d'identifier les caractéristiques démographiques et urbanistiques associées à la présence de points de collecte, afin de mieux comprendre leur répartition spatiale et de contribuer à la planification territoriale.
 
  **Hypothèse 1 :** Les secteurs présentant une forte densité de population, un nombre élevé de bâtiments et une surface bâtie importante devraient avoir une probabilité plus élevée de contenir un point de collecte.
 
@@ -24,20 +24,18 @@ Répondre à cette question permet de mieux comprendre les facteurs associés à
 
 ## 2. Méthodologie
 
-Un modèle de classification supervisée sera utilisé pour estimer la probabilité de présence d'un point de collecte dans un secteur du canton du Jura, après comparaison des résultats des modèles Random Forest et Régression logistique. Ces types de modèle est adapté à la problématique puisque la variable à prédire est binaire (présence ou absence d'un point de collecte) et qu'ils permettent d'identifier les relations entre les caractéristiques démographiques et urbanistiques d'un secteur, ainsi que la localisation des points de collecte déjà existants.
+Deux modèles de classification supervisée, la forêt aléatoire (Random Forest) et la régression logistique, ont été comparés pour estimer la probabilité de présence d'un point de collecte dans le canton du Jura. L'analyse repose sur une grille de 500 × 500 m, avec une variable cible binaire (présence = 1, absence = 0) et trois variables explicatives, la densité de population, le nombre de bâtiments et la surface bâtie totale.
 
-La variable à expliquer est la présence (1) ou l'absence (0) d'un point de collecte dans une cellule de grille de 500 m x 500 m. Le modèle se basera sur les variables explicatives: densité de population, nombre de bâtiments et surface bâtie totale.
-
-Les résultats seront cartographiés sous la forme d'une carte de probabilité représentant, pour chaque cellule de la grille, la probabilité estimée de présence d'un point de collecte. Les secteurs affichant les probabilités les plus élevées correspondront aux zones présentant des caractéristiques similaires à celles des secteurs où des points de collecte sont actuellement observés.
+Les probabilités prédites sont ensuite cartographiées afin d'identifier les secteurs présentant des caractéristiques similaires à celles des zones actuellement équipées.
 
 
 ### 2.1. Géodonnées
 
-| Données | Source et lien | Incertitude de mesure ou résolution |
+| Données | Source et lien | Précision ou résolution |
 |---|---|---|
-| Limites communales du Jura (polygones) | [swisstopo – Limites administratives](https://www.geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/721E8560-D7C1-4AAD-B323-805988881DBB) |  |
+| Limites communales du Jura (polygones) | [swisstopo – Limites administratives](https://www.geocat.ch/geonetwork/srv/fre/catalog.search#/metadata/721E8560-D7C1-4AAD-B323-805988881DBB) | Non renseignée |
 | Population STATPOP 2025 | [OFS - GEOSTAT](https://data.geo.admin.ch/browser/index.html#/collections/ch.bfs.statistik-bevoelkerung_haushalte/items/statistik-bevoelkerung_haushalte_2025) | Résolution de 100 × 100 m |
-| Points de collecte (points) | [Canton du Jura](https://opendata.swiss/fr/dataset/lieux-de-collecte-des-dechets-urbains) |  |
+| Points de collecte (points) | [Canton du Jura](https://opendata.swiss/fr/dataset/lieux-de-collecte-des-dechets-urbains) | Non renseignée |
 | Bâtiments (polygones) | [swisstopo, swissTLM3D](https://www.swisstopo.admin.ch/fr/modele-du-territoire-swisstlm3d) | Précision de 0.2 à 1.5 m |
 
 Les limites communales de Jura servent à délimiter la zone d'étude, les données explicatives proviennent de STATPOP et de la couche des bâtiments. Les points de collecte du canton de Jura constituent la variable à expliquer.
@@ -120,7 +118,7 @@ Les corrélations de Spearman obtenues vont en partie, dans le sens de notre hyp
 
 ### 3.2. Modélisation spatiale
 
-Deux modèles de classification ont été comparés : la régression logistique et la forêt aléatoire. Cette dernière a été sélectionnée pour ses meilleures performances sur le jeu de test avec une exactitude de 93.8%, un F1-score de 0.489 et une sensibilité de 0.415.
+Deux modèles de classification ont été comparés : la régression logistique et la forêt aléatoire. Cette dernière a été sélectionnée pour son meilleur F1-score sur le jeu de validation (0.391 contre 0.278 pour la régression logistique). Sur le jeu de test, elle obtient une exactitude de 93.8 %, un F1-score de 0.489 et une sensibilité de 0.415.
 
 <img src="https://github.com/user-attachments/assets/4e32afc6-ea5b-47f3-8a42-cc12cd9ff1dd"
      alt="Modélisation spatiale"
@@ -162,10 +160,9 @@ La largeur de ces intervalles peut notamment s'expliquer par le faible nombre de
 
 Par ailleurs, même si la forêt aléatoire présente un F1-score supérieur à celui de la régression logistique, ces résultats seuls ne suffisent pas pour savoir si cette différence est statistiquement significative.
 
-Pour conclure, la carte des probabilités prédites montre que les valeurs les plus élevées sont principalement concentrés dans certains secteurs urbanisés du canton du Jura, tandis que les espaces moins urbanisés ont généralement des probabilités faibles. La carte d'incertitude montre une faible dispersion entre les arbres dans de nombreux secteurs peu bâtis, tandis que des valeurs plus élevées se voient dans les zones périurbaines et autour de certains villages.
+Pour conclure, la carte des probabilités prédites montre que les valeurs les plus élevées sont principalement concentrés dans certains secteurs urbanisés du canton du Jura, tandis que les espaces moins urbanisés ont généralement des probabilités faibles. La carte d'incertitude montre une faible variabilité des probabilités prédites dans de nombreux secteurs avec peu de bâtis, tandis que les intervalles bootstrap à 95% sont plus larges dans certaines zones périurbaines et autour des villages.
 
-Enfin, la carte des résidus met en évidence deux types d'écarts : des résidus positifs (rouge), correspondant à des cellules où la présence réelle d'un point de collecte est sous-estimée et des résidus négatifs (bleu), pour lorsqu'elle est surestimée. Certains de ces écarts pourraient notamment être liés au fait que l'étude se fait par cellule d'une grille de 500 m, un point de collecte peut se situer dans la cellule voisine, par exemple.
-
+Enfin, la carte des résidus met en évidence deux types d'écarts : des résidus positifs (rouge), correspondant à des cellules où la présence réelle d'un point de collecte est sous-estimée et des résidus négatifs (bleu), pour lorsqu'elle est surestimée. Certains de ces écarts pourraient notamment être liés au fait que l'étude se fait par cellule d'une grille de 500 m, un point de collecte peut se situer dans la cellule voisine, par exemple. Mais cette représentation cartographique introduit aussi une incertitude de visualisation. Les valeurs sont représentées de manière uniforme à l'intérieur de chaque cellule, ce qui masque les variations spatiales à une échelle plus petite. De plus, les palettes de couleurs graduées simplifient visuellement les différences entre les probabilités estimées.
 
 
 ## 4. Conclusion
