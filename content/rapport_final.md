@@ -132,13 +132,7 @@ La carte des prédictions montre une structure géographique plutôt bien marqu�
 
      Résidu moyen : présences +0.35, absences -0.03
 
-Les résultats montrent que la majorité des cellules présentent des résidus proches de zéro, tandis que des écarts plus importants apparaissent dans certaines cellules du canton.
-
-Les résidus moyens sont ensuite calculés séparément pour les observations avec et sans points de collecte. Le résidu moyen des présences atteint +0.35, ce qui signifie que le modèle attribue en moyenne une probabilité de présence de 65 % aux cellules équipées, il tend à sous-estimer les présences réelles. En revanche, le résidu moyen des absences est seulement de −0.03, une probabilité de présence de 3% en moyenne dans les cellules non équipées.
-
-Ces résultats suggèrent que le modèle représente mieux les absences que les présences, ce qui est cohérent avec le déséquilibre des classes observé précédemment.
-
-Enfin, cette analyse complète les indicateurs de performance en apportant une dimension spatiale à l'évaluation du modèle. Mais les résidus étant calculés sur l'ensemble du canton, ils ne permettent pas à eux seuls d'évaluer les performances du modèle sur de nouvelles données.
+La majorité des cellules présentent des résidus proches de zéro, tandis que des écarts plus importants apparaissent dans certaines cellules du canton. Le résidu moyen des présences atteint +0.35, ce qui signifie que le modèle attribue en moyenne une probabilité de présence de 65 % aux cellules équipées, il tend à sous-estimer les présences réelles. En revanche, le résidu moyen des absences est seulement de −0.03, une probabilité de présence de 3% en moyenne dans les cellules non équipées. Ces résultats suggèrent que le modèle représente mieux les absences que les présences, ce qui est cohérent avec le déséquilibre des classes observé précédemment.
 
 
 ### 3.3. Incertitudes
@@ -154,7 +148,7 @@ Similairement à la probabilité prédite, les secteurs peu urbanisés présente
      alt="Incertitudes"
      style="width: 100%; height: auto; object-fit: contain;" />
 
-L'estimation bootstrap du F1-score (IC 95 %) donne 0.415 [0.269, 0.534] pour la régression logistique et 0.489 [0.361, 0.602] pour la forêt aléatoire. Ces intervalles larges suggèrent la forte sensibilité au rééchantillonnage à cause du faible nombre de présences dans le jeu de test (53/746). Mais ces résultats seuls ne suffisent pas pour savoir si cette différence est statistiquement significative.
+L'estimation bootstrap du F1-score (IC 95%) donne 0.415 [0.269, 0.534] pour la régression logistique et 0.489 [0.361, 0.602] pour la forêt aléatoire. Ces intervalles larges suggèrent la forte sensibilité au rééchantillonnage à cause du faible nombre de présences dans le jeu de test (53/746). Mais ces résultats seuls ne suffisent pas pour savoir si cette différence est statistiquement significative.
 
 Pour la représentation cartographique, l'incertitude de visualisation reste présente : l'agrégation en cellules de 500 m masque la variabilité intra-cellulaire, et les palettes graduées atténuent les contrastes entre probabilités proches.
 
