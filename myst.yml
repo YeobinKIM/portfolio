@@ -11,8 +11,8 @@ project:
     - file: content/apropos.md
     - file: content/portfolio.md
     - file: content/rapport_final.md
-    - file: content/notebook_maitre.ipynb
-    
+    - file: content/notebook_maitre.ipynb    title: Notebook maître
+  
 site:
   template: book-theme
   options:
