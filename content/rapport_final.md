@@ -182,7 +182,7 @@ Plusieurs limites peuvent expliquer ces résultats, comme le déséquilibre des 
 
 ## 6. Annexe
 
-<img src="https://github.com/user-attachments/assets/732d35f1-f60f-41c5-af02-938d20878dab"
+<img src="https://github.com/user-attachments/assets/1008ce5d-b341-4e42-8a35-9c7c501b1ea8"
      alt="Annexe"
      style="width: 100%; height: auto; object-fit: contain;" />
 
