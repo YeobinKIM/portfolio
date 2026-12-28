@@ -101,7 +101,7 @@ La couche finale `Table_Analyse` regroupe alors les variables nécessaires à la
 
 ### 3.1. Analyse exploratoire
 
-<img src="https://github.com/user-attachments/assets/100bb8cb-a434-451d-bdc0-5c583c37cf1b"
+<img src="https://github.com/user-attachments/assets/34b9c614-81c7-45bc-aaf6-0b00b4fdf418"
      alt="Analyse exploratoire"
      style="width: 100%; height: auto; object-fit: contain;" />
 
